@@ -59,7 +59,10 @@ def jats_to_text(xml_bytes: bytes) -> str:
         if el.text and el.tag != "tex-math":
             out.append(el.text)
         for child in el:
-            if child.tag != "tex-math":
+            # boxed-text (Lancet "Research in context", BMJ "What this study
+            # adds") is emitted as its own titled block by block(), never
+            # flattened into the paragraph that happens to contain it.
+            if child.tag not in ("tex-math", "boxed-text"):
                 out += text(child)
             if child.tail:
                 out.append(child.tail)
@@ -103,9 +106,13 @@ def jats_to_text(xml_bytes: bytes) -> str:
         if child.tag == "sec":
             walk(child)
         elif child.tag in ("p", "list"):
-            out.append(strip(child))
+            if strip(child):
+                out.append(strip(child))
             for tw in child.iter("table-wrap"):  # tables nested inside a <p>
                 table(tw)
+            panels.extend(child.iter("boxed-text"))  # panels nested inside a <p>
+        elif child.tag == "boxed-text":
+            panels.append(child)
         elif child.tag == "table-wrap":
             table(child)
         elif child.tag == "fn-group":
@@ -120,6 +127,13 @@ def jats_to_text(xml_bytes: bytes) -> str:
             cap = " ".join(strip(e) for e in (child.find("label"), child.find("caption")) if e is not None)
             if cap:
                 out.append(cap)
+
+    # Journal panels (Lancet "Research in context", BMJ "What this study adds")
+    # sit between the abstract and the introduction. They are neither, and the
+    # sectioner (strictly ordered canonical sections) would file them under the
+    # abstract - which credited abstract leaves with panel text (EClinicalMedicine
+    # PMC12593713). They are collected here and emitted with the back matter.
+    panels: list[ET.Element] = []
 
     def walk(sec: ET.Element) -> None:
         t = sec.find("title")
@@ -184,6 +198,17 @@ def jats_to_text(xml_bytes: bytes) -> str:
             elif child.tag == "fn-group":
                 block(child)
                 out.append("")
+        back += out[n0:]
+        del out[n0:]
+    for bx in panels:
+        n0 = len(out)
+        t = next((e for e in (bx.find("caption/title"), bx.find("title"),
+                              bx.find("label")) if e is not None and strip(e)), None)
+        out.append(strip(t) if t is not None else "Panel")
+        for c in bx:
+            if c.tag not in ("caption", "title", "label"):
+                block(c)
+        out.append("")
         back += out[n0:]
         del out[n0:]
     if any(line.strip() for line in back):

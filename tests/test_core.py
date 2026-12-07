@@ -1318,3 +1318,23 @@ def test_jats_to_text_author_notes_in_fn_form_drops_correspondence():
     t = jats_to_text(xml)
     assert "Grant 42." in t and "Role of the Funder: none." in t
     assert "x@y.org" not in t and "Accepted: 2025.\nPublished: 2025." in t
+
+
+def test_journal_panel_is_moved_out_of_the_abstract():
+    # Regression (EClinicalMedicine PMC12593713): the "Research in context"
+    # panel sits in the first body <p>; it was flattened into the text right
+    # after the abstract, and the sectioner filed it under the abstract.
+    from tripod_llm_mcp.retrieve import jats_to_text
+    from tripod_llm_mcp.ingest import parse_text
+    xml = b"""<article><front><article-meta><title-group><article-title>T</article-title></title-group>
+      <abstract><p>Real abstract.</p></abstract></article-meta></front><body><p>
+      <boxed-text><caption><title>Research in context</title></caption>
+        <sec><title>Evidence before this study</title><p>Panel evidence text.</p></sec></boxed-text></p>
+      <sec><title>Introduction</title><p>Intro text.</p></sec><sec><title>Methods</title><p>M.</p></sec>
+      <sec><title>Results</title><p>R.</p></sec></body></article>"""
+    t = jats_to_text(xml)
+    assert "Panel evidence text." in t and t.index("Panel evidence text.") > t.index("Declarations")
+    sm = parse_text(t, manuscript_id="panel")
+    ab = next(s for s in sm.sections if s.name == "abstract")
+    assert "Panel evidence text." not in t[ab.start:ab.end]
+    assert "Real abstract." in t[ab.start:ab.end]
