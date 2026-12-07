@@ -14,7 +14,10 @@ It does **not** judge whether the study was well done.
 > **Preview.** This server shares its architecture with
 > [tripod-ai-mcp](https://github.com/Black-Swan-Causal-Labs/tripod-ai-mcp),
 > which has been validated against independent human coding. TRIPOD-LLM has
-> not been yet. Treat its output as a structured first pass, not a measurement.
+> been benchmarked against one paper so far: it agrees with the guideline
+> authors' own completed checklist for NYUTron on 86% of items, and is stricter
+> where it differs (`docs/DECISIONS.md`). Treat its output as a structured
+> first pass, not a measurement.
 
 ## How it works
 

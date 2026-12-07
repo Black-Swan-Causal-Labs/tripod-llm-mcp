@@ -11,7 +11,9 @@ design (M/D/E/H) and LLM task. 115 tests pass
   `DECISIONS.md`, 2026-12-07). Fully reported: 59% (JAMA Netw Open 2025, D+E),
   41% (Headache 2024, D+E), 19% (JAHA 2024 research letter, E). Renders are kept
   outside the repository (third-party articles).
-- **Not validated** against independent human coding. That is the next step
+- **Benchmark:** agrees with the TRIPOD-LLM authors' own completed checklist
+  for NYUTron on 86% of items (lenient; 53% strict), stricter where it differs.
+- **Not yet validated** on a multi-paper human-coded corpus - the next step
   before any corpus rate is quoted.
 - **Release:** planned as part of the TRIPOD bundle (TRIPOD+AI, TRIPOD-LLM,
   TRIPOD-SRMA), "12 Days of Black Swan", December 2026.

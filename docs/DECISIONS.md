@@ -6,6 +6,42 @@ Skills over MCP) is shared with
 decisions log holds the engine's history. This log covers what is specific to
 TRIPOD-LLM.
 
+## 2026-12-07 · Benchmark: the guideline authors' own completed checklist (NYUTron)
+
+The TRIPOD-LLM paper's Supplementary Table 1 is a checklist the guideline
+authors completed for NYUTron (Jiang et al., *Nature* 2023;619:357-362),
+declared D+E+H with classification and outcome-forecasting tasks. We scored
+the same 25-page PDF blind (fan-out, claude-sonnet-5-5) under the same
+declaration and compared item by item. Their table gives a page, "N/A" or
+"None" per item (49 rows; the abstract is one row, compared with our 12
+abstract leaves as a group).
+
+| Comparison | Agreement |
+|---|---|
+| Lenient - our `partial` counts as reported (their page-reference format) | **42/49 (86%)** |
+| Strict - only our `reported` counts | 26/49 (53%) |
+
+The lenient-strict gap is 16 items they cite and we score `partial`: the item
+is addressed, but not every required element (for example, 13 names the IRB
+but not consent; the title names neither population nor outcome). Of the 7
+lenient disagreements:
+
+- 3 follow the guideline's own scope tags where the authors' table does not:
+  7a is restricted to generative tasks (NYUTron is classification) yet carries
+  a page; 14c/14d apply to H studies (NYUTron includes a prospective
+  deployment) yet are marked N/A. We score 7a out of scope and 14c/14d
+  `not_reported`.
+- 1 is an ingestion limit: 16c cites Extended Data tables that PDF text
+  extraction did not recover.
+- 3 are stricter calls: 7b, 19b and 19e, where the authors cite a page and our
+  scorers found only general statements.
+
+Ingestion note: Nature's layout (no Abstract heading, unheaded introduction,
+Methods after Discussion) put ~4.5k characters of introduction in the
+detected abstract. "Abstract" and "Introduction" headings were inserted at the
+true boundaries before scoring (no other change to the text). Making the
+sectioner handle this layout is follow-up work.
+
 ## 2026-12-07 · First test runs on three published LLM studies
 
 Scored end to end with the fan-out skill (claude-sonnet-5-5, pinned), through
