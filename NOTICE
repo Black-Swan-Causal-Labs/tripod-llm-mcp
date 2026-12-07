@@ -1,0 +1,35 @@
+TRIPOD-LLM Checklist MCP Server (preview)
+Copyright 2026 Black Swan Causal Labs
+
+Licensed under the Apache License, Version 2.0 (the "License"); see the LICENSE
+file. You may not use this software except in compliance with the License.
+
+--------------------------------------------------------------------------------
+Third-party / upstream attribution
+--------------------------------------------------------------------------------
+
+This software operationalizes the TRIPOD-LLM reporting guideline:
+
+    Gallifant J, Afshar M, Ameen S, et al. The TRIPOD-LLM reporting guideline
+    for studies using large language models. Nat Med 2025;31(1):60-69.
+    doi:10.1038/s41591-024-03425-5
+
+TRIPOD-LLM publishes a checklist but no item-level adherence tool. The encoded
+specification (tripod_llm_mcp/specs/*.yaml) decomposes each checklist item into
+required elements in its own wording; where an item descends from TRIPOD+AI
+(Collins et al., BMJ 2024;385:e078378), elements are adapted from the sibling
+tripod-ai-mcp specification. It does not reproduce the published checklist text
+and is not a substitute for it. See https://www.tripod-statement.org/ and
+https://tripod-llm.vercel.app/ for the authoritative wording.
+
+The render shows this instrument's own re-worded item labels: the OFFICIAL_TEXT
+mapping in tripod_llm_mcp/render.py is deliberately empty because no explicit
+redistribution licence for the checklist wording could be verified.
+
+No TRIPOD or TRIPOD-LLM logo, banner, or other trademark is bundled with this
+software. The .docx writer's `logo` parameter is retained for interface
+compatibility with the sibling servers and is always a no-op.
+
+The ingestion, scoring and rendering engine is shared with tripod-ai-mcp
+(https://github.com/Black-Swan-Causal-Labs/tripod-ai-mcp), from which this
+server was forked; see that repository for the engine's design history.

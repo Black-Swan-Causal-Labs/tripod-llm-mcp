@@ -1,0 +1,3539 @@
+# TRIPOD-LLM checklist - operationalized specification, v0.1.0 (PREVIEW)
+#
+# Source guideline (attribution):
+#   Gallifant J, Afshar M, Ameen S, et al. The TRIPOD-LLM reporting guideline
+#   for studies using large language models. Nat Med 2025;31(1):60-69.
+#   doi:10.1038/s41591-024-03425-5. Open access (PMC12104976).
+#   Checklist: https://www.tripod-statement.org/ and https://tripod-llm.vercel.app/
+#
+# HOW THIS FILE WAS BUILT. TRIPOD-LLM publishes a checklist (Table 2: 19 items,
+# 48 sub-items; Table 3: 12 abstract items) but, unlike TRIPOD+AI, no
+# item-level adherence tool. Each leaf's required elements are therefore our
+# own decomposition of the checklist wording into reportable facts. Where an
+# LLM item descends from a TRIPOD+AI item (ethics, open science, PPI,
+# participants, limitations, usability, next steps ...), the elements are
+# ADAPTED from the validated tripod-ai-0.2.1 spec, named in
+# `tripod_ai_analogue`, so the two instruments read consistently; elsewhere
+# they are `checklist_only`. Element text is re-expressed in our own words and
+# is not a substitute for the published checklist.
+#
+# STATUS: PREVIEW. Unlike tripod-ai-mcp, this instrument has not been validated
+# against independent human coding. Every render says so.
+#
+# MODULAR SCOPE. Each leaf carries `designs` (M/D/E/H) and `tasks` ("all" or a
+# list) copied from Tables 2-3. A study declares its designs and tasks; a leaf
+# is in scope when it shares a design AND applies to all tasks or shares one.
+
+spec_version: tripod-llm-0.1.0
+guideline_scope: 'Studies that develop, fine-tune, prompt-engineer, or evaluate a large
+  language model (LLM) for a health or healthcare purpose, including evaluations inside
+  clinical workflows. TRIPOD-LLM extends TRIPOD+AI. Out of encoded scope: clinical
+  prediction models that are not LLMs (use TRIPOD+AI), and systematic reviews of
+  prediction models (use TRIPOD-SRMA).
+
+  '
+e_e_status: none_published
+verdict_vocabulary:
+- reported
+- partial
+- not_reported
+- not_applicable
+verdict_rule: 'Determine the leaf''s required element set: all `core` elements, plus each
+  `conditional` element whose `trigger` holds for this manuscript. A conditional element
+  whose trigger does not hold drops out of the set and neither helps nor hurts. Then:
+  `reported` if every element in the set is addressed with enough detail that a reader
+  could act on it; `partial` if at least one but not all are; `not_reported` if none are.
+  Same rule as tripod-ai-mcp.
+
+  '
+evidence_policy: 'A verdict of `reported` or `partial` must carry at least one verbatim
+  evidence quote resolvable to a span in the source document. `not_reported` and `not_applicable`
+  carry no evidence spans; `not_applicable` must state the applicability condition invoked.
+  Leaves whose `section` is `abstract` (2a-2l) must resolve their evidence INSIDE the abstract:
+  the abstract is a self-contained reporting unit under TRIPOD-LLM for Abstracts. EXISTING
+  LLMs: for a model the authors did not build, development facts only its developer can know
+  (training data and dates, architecture, alignment, training compute) are satisfied by a
+  citation to the developer''s documentation or an explicit statement that the information
+  is not available (Table 2 note); silence is not.
+
+  '
+external_resource_policy: 'Several leaves (14c-14f, 7c, and prompt or annotation material
+  in 8a/9a) are satisfiable by pointing at an artifact outside the manuscript - a repository,
+  protocol, registration, prompt library, API or model card. The server cannot fetch or
+  verify those artifacts. Score such a leaf on whether the pointer is SPECIFIC and RESOLVABLE
+  (a URL, DOI, accession, registration number, or a named repository with retrieval conditions),
+  not on the contents of what it points to. A bare promise ("data available on reasonable
+  request", "prompts available from the authors") is not a resolvable pointer and does not
+  satisfy the element. Every render states this limitation.
+
+  '
+declaration_rubric: 'The declaration sets the denominator, so it is declared, never inferred.
+  RESEARCH DESIGNS (one or more). M - LLM METHODS: the contribution is a new architecture,
+  computational method, evaluation method or prompting/retrieval framework. D - DE NOVO LLM
+  DEVELOPMENT: the authors build a language model or significantly fine-tune a base model
+  to give it new functionality or adapt it to new tasks (pre-training, continued pre-training,
+  instruction tuning, RLHF/DPO). Light prompt engineering of an existing model is NOT D. E -
+  LLM EVALUATION: the authors assess an existing (or their own) LLM''s accuracy, suitability,
+  risks or biases for a task - benchmarks, retrospective datasets, vignettes, exam questions.
+  H - EVALUATION IN HEALTHCARE SETTINGS: the LLM is used as part of a real clinical,
+  administrative or workforce workflow and its integration or impact is evaluated (deployment,
+  silent/shadow deployment, user studies inside care). Clinical DATA alone does not make a
+  study H. Most published evaluations are E; a study that fine-tunes and then evaluates is
+  D+E. LLM TASKS (one or more): TP text processing (tokenization, parsing, entity recognition);
+  C classification, including multiple-choice question answering; QA long-form question
+  answering; IR information retrieval; CA conversational agent; DG documentation generation;
+  SS summarization and simplification; MT machine translation; OF outcome forecasting. Declare
+  every task the study actually evaluates.
+
+  '
+items:
+- id: '1'
+  item_no: 1
+  label: 'Title: LLM study type, task, target population, and outcome'
+  section: title
+  element: title_identification
+  role: null
+  designs:
+  - M
+  - D
+  - E
+  - H
+  tasks: all
+  paired_with: []
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: true
+  objective_prefilter: true
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - '1'
+  intent: The title on its own tells a reader, or a reviewer screening search results, that a
+    large language model is at issue, whether the work builds, adapts, or tests it, what task
+    the model performs, for whom, and what it is meant to produce or predict.
+  required_elements:
+  - id: 1.e1
+    kind: core
+    text: The title carries wording that marks what the study does with the model - developing,
+      building, pre-training, fine-tuning, adapting, evaluating, validating, benchmarking, comparing,
+      or an equivalent term.
+  - id: 1.e2
+    kind: core
+    text: The title identifies the object of study as a large language model, either generically
+      (large language model, LLM, generative AI chatbot, foundation language model) or by naming
+      a recognisable LLM (for example GPT-4, Llama, Gemini, Med-PaLM).
+  - id: 1.e3
+    kind: core
+    text: The title states the task the LLM performs - for example summarisation, question answering,
+      information extraction, classification, documentation generation, translation, or outcome
+      forecasting.
+  - id: 1.e4
+    kind: core
+    text: The title states the target population - the patients, clinical group, care setting
+      population, or intended users whose care or work the task concerns.
+  - id: 1.e5
+    kind: core
+    text: The title states the outcome the LLM is meant to predict or, for a task that produces
+      text rather than a prediction, the specific target of the task (the condition classified,
+      the document generated, the information extracted, the questions answered).
+  signal_terms:
+  - large language model
+  - LLM
+  - GPT-4
+  - ChatGPT
+  - fine-tuned
+  - evaluating
+  - performance of
+  - summarization
+  - question answering
+  - extraction
+  assessor_notes: 'Judge the title text only; wording that appears solely in the abstract or running
+    head earns no credit. Synonyms satisfy every element - the exact vocabulary is not required.
+    Element 1 needs a word for what was done with the model; a title that only names a model and
+    a topic ("GPT-4 and sepsis") fails it. Element 2 is met by a named LLM as well as by the generic
+    term. Element 3 versus element 5: element 3 is the kind of work the model does, element 5
+    is its specific target; one phrase can satisfy both when it names both ("classifying pulmonary
+    embolism in CT reports" gives the task, classification, and the target, pulmonary embolism),
+    but a bare task word ("for summarization") meets element 3 only. For tasks with no predicted
+    outcome, element 5 is read as the target of the task, not dropped. Element 4 needs a population
+    or group of people (or the clinical setting whose people the task serves, e.g. "emergency
+    department patients", "oncology outpatients", "radiologists"); a domain word alone ("in medicine",
+    "in healthcare", "clinical") does not state a population. reported: all five present. partial:
+    one to four present - the common pattern is a model name and a task with no population or
+    no study-type word. not_reported: none recoverable from the title.'
+- id: 2a
+  item_no: 2
+  label: 'Abstract: LLM study type, task, target population, and outcome'
+  section: abstract
+  element: abstract_title_identification
+  role: null
+  designs:
+  - M
+  - D
+  - E
+  - H
+  tasks: all
+  paired_with: []
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: true
+  objective_prefilter: false
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - '2.1'
+  intent: The abstract, read alone, lets a reader tell that this study develops, fine-tunes, or
+    evaluates a large language model, what task the model performs, for whom, and what it is meant
+    to produce or predict.
+  required_elements:
+  - id: 2a.e1
+    kind: core
+    text: The abstract says whether the LLM is being developed, fine-tuned or otherwise adapted,
+      evaluated, or a combination - in those words or recognisable synonyms.
+  - id: 2a.e2
+    kind: core
+    text: The abstract identifies the object of study as a large language model, generically or
+      by naming a recognisable LLM.
+  - id: 2a.e3
+    kind: core
+    text: The abstract names the task the LLM performs.
+  - id: 2a.e4
+    kind: core
+    text: The abstract names the target population - the patients, clinical group, or intended
+      users whose care or work the task concerns.
+  - id: 2a.e5
+    kind: core
+    text: The abstract names the outcome the LLM predicts or, for a task that produces text rather
+      than a prediction, the specific target of the task.
+  signal_terms:
+  - large language model
+  - we evaluated
+  - we fine-tuned
+  - we developed
+  - patients with
+  - clinical notes
+  - task
+  - to predict
+  assessor_notes: 'Judge the abstract only; do not credit the title. Synonyms satisfy every element.
+    The same reading rules as leaf 1 apply: element 3 is the kind of work the model does and element
+    5 its specific target, and one phrase may satisfy both when it names both; for a task with
+    no predicted outcome element 5 is read as the target of the task. Element 4 needs a population
+    or group of people (or a clinical setting whose people the task serves); a domain word alone
+    ("medical", "healthcare") does not satisfy it, and for a benchmark-only study the population
+    the questions or texts are drawn from or are meant to serve must still be named. reported:
+    all five recoverable from the abstract alone. partial: one to four - the common case is a
+    named model and task with no population, or an abstract that never says whether the model
+    was built, tuned, or only tested. not_reported: none of the five.'
+- id: 2b
+  item_no: 2
+  label: 'Abstract: healthcare context, use case, and rationale'
+  section: abstract
+  element: abstract_background
+  role: null
+  designs:
+  - E
+  - H
+  tasks: all
+  paired_with: []
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: true
+  objective_prefilter: false
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - '2.2'
+  intent: The abstract briefly sets the healthcare scene and use case the LLM is meant to serve
+    and says why it was developed or put to the test.
+  required_elements:
+  - id: 2b.e1
+    kind: core
+    text: The abstract explains, however briefly, the healthcare context and the use case the
+      LLM addresses - the clinical, administrative, or workflow problem it is applied to.
+  - id: 2b.e2
+    kind: core
+    text: The abstract gives the reason for developing the LLM or for evaluating its performance;
+      where several LLMs are at issue, the reason covers the comparison as a whole.
+  signal_terms:
+  - background
+  - burden
+  - documentation
+  - workload
+  - remains unclear
+  - little is known
+  - potential of large language models
+  - rationale
+  assessor_notes: 'reported: both a context/use-case statement and a reason, however compressed.
+    partial: a context sentence with no reason given (common: "LLMs are increasingly used in medicine."
+    followed by methods), or a reason with no healthcare use case set. not_reported: the abstract
+    opens straight onto methods. A generic sentence about LLMs in healthcare names neither a specific
+    use case nor a reason and does not satisfy either element; a stated knowledge gap ("their
+    accuracy for X is unknown") is a reason. Structured abstracts without a Background heading
+    can still satisfy this leaf in the first sentences of the Objective section.'
+- id: 2c
+  item_no: 2
+  label: 'Abstract: objectives, including development, tuning, or evaluation'
+  section: abstract
+  element: abstract_objectives
+  role: null
+  designs:
+  - M
+  - D
+  - E
+  - H
+  tasks: all
+  paired_with: []
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: true
+  objective_prefilter: false
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - '2.3'
+  intent: The abstract says what the study set out to do, in terms that also settle whether it
+    develops an LLM, tunes or adapts one, evaluates one, or does more than one of these.
+  required_elements:
+  - id: 2c.e1
+    kind: core
+    text: The abstract states the study objectives, and the statement settles which stage or stages
+      of LLM work the study covers - development, tuning or adaptation (including fine-tuning,
+      alignment, or prompt engineering), evaluation, or a combination.
+  signal_terms:
+  - aim
+  - objective
+  - we sought
+  - this study aimed
+  - to evaluate
+  - to develop
+  - to fine-tune
+  - to compare
+  assessor_notes: 'This leaf carries a single required element, so it is BINARY: partial is unreachable
+    and must not be returned. The two halves - an objective and the stage(s) it covers - are bound
+    into one requirement, so both must hold. reported: an objective statement is present and from
+    it a reader can tell whether the LLM was developed, tuned/adapted, evaluated, or several of
+    these; "to evaluate the accuracy of GPT-4 in ..." settles evaluation, "to fine-tune and evaluate
+    ..." settles both. not_reported: no objective statement, or one that leaves the stage unsettled
+    - an aim "to explore the use of LLMs for X" or "to investigate whether LLMs can X" that never
+    says whether a model was built, adapted, or only tested fails here even though an aim was
+    stated. Judge the abstract only.'
+- id: 2d
+  item_no: 2
+  label: 'Abstract: key elements of the study setting'
+  section: abstract
+  element: abstract_setting
+  role: null
+  designs:
+  - M
+  - D
+  - E
+  - H
+  tasks: all
+  paired_with: []
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: true
+  objective_prefilter: false
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - '2.5'
+  intent: The abstract tells a reader where the study took place or where its material came from,
+    so its context can be judged.
+  required_elements:
+  - id: 2d.e1
+    kind: core
+    text: The abstract describes the study setting - for example the institution(s), health system,
+      country, or care setting (primary care, emergency department, inpatient wards, outpatient
+      clinics) in which the data arose or the LLM was used, or, for a study with no clinical site,
+      the non-clinical setting the material comes from (a named benchmark, examination question
+      bank, online forum, or public dataset).
+  signal_terms:
+  - academic medical center
+  - hospital
+  - health system
+  - emergency department
+  - primary care
+  - multicenter
+  - single-center
+  - benchmark
+  assessor_notes: 'This leaf carries a single required element, so it is BINARY: partial is unreachable
+    and must not be returned. reported: the abstract gives at least one concrete feature of the
+    setting from which a reader can place the study - a named or typed institution, a care setting,
+    a country or health system, or, for non-clinical material, its named source. not_reported:
+    no setting information, or only gestures such as "real-world data", "a large dataset", or
+    "clinical scenarios" that name neither a place nor a source. Unlike TRIPOD+AI 2.5, eligibility
+    criteria are not required here - the TRIPOD-LLM item asks only for the setting; do not import
+    an eligibility requirement. A data source named under 2e may also satisfy this leaf when it
+    locates the study (e.g. "notes from three hospitals in a US health system").'
+- id: 2e
+  item_no: 2
+  label: 'Abstract: data used, data splits, and selective use of data'
+  section: abstract
+  element: abstract_data
+  role: null
+  designs:
+  - M
+  - D
+  - E
+  tasks: all
+  paired_with: []
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: true
+  objective_prefilter: false
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - '2.4'
+  - '2.7'
+  intent: The abstract accounts for all of the data the study used, says how those data were divided
+    between building, tuning, and evaluating the LLM, and flags any selective use of the available
+    data.
+  required_elements:
+  - id: 2e.e1
+    kind: core
+    text: The abstract identifies the data used in the study - by name or by a clear type such
+      as EHR notes, radiology reports, a named benchmark, examination questions, patient messages,
+      or synthetic vignettes - covering every dataset that served for training, tuning, prompt
+      development, or evaluation.
+  - id: 2e.e2
+    kind: core
+    text: The abstract states how the data were divided across training, tuning or prompt development,
+      and evaluation - or states that all of the data were used for evaluation only.
+  - id: 2e.e3
+    kind: conditional
+    trigger: The manuscript (anywhere) shows that the data analysed were a selected part of the
+      available source data - sampled, filtered, restricted to a subset of records, questions,
+      or patients, or with data excluded after collection.
+    text: The abstract says that the data were used selectively and in what way (for example a
+      random sample of 500 notes, questions without images only, English-language records only).
+  signal_terms:
+  - training set
+  - test set
+  - held-out
+  - split
+  - development set
+  - randomly sampled
+  - subset
+  - MIMIC
+  - MedQA
+  - zero-shot
+  assessor_notes: 'reported: every element in the set is met - data identified, the split (or
+    evaluation-only use) stated, and, where the trigger holds, the selective use flagged. partial:
+    some but not all - the common pattern is a dataset named with no split stated, or a split
+    stated for one of several datasets. not_reported: none. Element 1 needs all datasets used,
+    so an abstract naming the evaluation set but not the fine-tuning corpus meets element 1 only
+    if the fine-tuning data are recoverable elsewhere in the abstract. Element 2 is met by a split
+    stated in words or numbers ("80/20", "a held-out test set of 1,000 reports") or by a clear
+    statement that an off-the-shelf model was applied to the data without training or tuning on
+    them ("zero-shot evaluation on ..."); it is not met merely because the design implies no split.
+    Element 3 is triggered by what the body shows was done but must be satisfied inside the abstract;
+    if the body shows no selection, element 3 is not_triggered and drops out. Silence in the whole
+    manuscript about how the data were chosen does not trigger element 3.'
+- id: 2f
+  item_no: 2
+  label: 'Abstract: name and version of LLM(s) used'
+  section: abstract
+  element: abstract_llm_identity
+  role: null
+  designs:
+  - M
+  - D
+  - E
+  - H
+  tasks: all
+  paired_with: []
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: true
+  objective_prefilter: false
+  elements_source: checklist_only
+  tripod_ai_analogue: []
+  intent: The abstract names every LLM the study used and pins down which version of each, so
+    a reader knows exactly which models the results describe.
+  required_elements:
+  - id: 2f.e1
+    kind: core
+    text: The abstract names every LLM used in the study (models compared, base models adapted,
+      and models built by the authors).
+  - id: 2f.e2
+    kind: core
+    text: The abstract gives the version of every LLM named - a version number, dated snapshot
+      or API model identifier, size/variant designation of an open-weights release, or, for a
+      consumer interface that exposes no version, the date or period of access.
+  signal_terms:
+  - GPT-4
+  - GPT-4o
+  - gpt-4-0613
+  - Llama 3
+  - 70B
+  - Claude
+  - Gemini
+  - version
+  - accessed
+  assessor_notes: 'reported: every LLM is named and every one carries a version marker. partial:
+    names given but versions missing for some or all - the very common case of "ChatGPT" or "GPT-4"
+    with no snapshot, variant, or access date. not_reported: no LLM named in the abstract (e.g.
+    "a large language model" or "several commercial chatbots" only). A model family or generation
+    name ("GPT-4", "Llama 2", "Gemini") is a NAME; it meets element 2 only when accompanied by
+    something that distinguishes the specific release - a dated or suffixed identifier (gpt-4-0613,
+    GPT-4 Turbo, GPT-4o 2024-05-13), a parameter-size or variant designation for open-weights
+    models (Llama-2-70B-chat), or an access date. For an LLM the authors built themselves, its
+    name together with its size/variant or version label satisfies both elements. Where several
+    LLMs are used, both elements are judged across all of them: one unversioned model leaves element
+    2 unmet. The existing-LLM citation route does not apply to this leaf - abstracts carry no
+    references, and the version actually used is a fact about this study, not developer documentation.'
+- id: 2g
+  item_no: 2
+  label: 'Abstract: summary of LLM-building steps, including tuning and alignment'
+  section: abstract
+  element: abstract_llm_building
+  role: null
+  designs:
+  - M
+  - D
+  tasks: all
+  paired_with: []
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: true
+  objective_prefilter: false
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - '2.7'
+  intent: For a study that builds or modifies an LLM or an LLM method, the abstract summarises
+    how the final model or pipeline was arrived at, naming any fine-tuning, reward modelling,
+    RLHF, or similar step.
+  required_elements:
+  - id: 2g.e1
+    kind: core
+    text: The abstract summarises the steps by which the LLM or LLM-based method was built - for
+      example pre-training from scratch on a stated corpus, adapting a named base model, constructing
+      a retrieval-augmented pipeline, an architecture change, or a prompt-engineering strategy.
+  - id: 2g.e2
+    kind: conditional
+    trigger: The manuscript (anywhere) shows that the model was fine-tuned, instruction-tuned,
+      trained with a reward model, aligned with RLHF or another preference-optimisation method,
+      or otherwise had its weights updated after pre-training.
+    text: The abstract names each such tuning or alignment step that was used.
+  signal_terms:
+  - pre-trained
+  - fine-tuned
+  - instruction tuning
+  - reward model
+  - RLHF
+  - DPO
+  - LoRA
+  - retrieval-augmented
+  - chain-of-thought
+  - prompt engineering
+  assessor_notes: 'reported: a building summary is present and, where the trigger holds, every
+    tuning or alignment step is named. partial: one of the two - most often an abstract that says
+    "we fine-tuned Llama 2" (naming a step) without any account of how the model or pipeline was
+    put together, or a building summary that omits a fine-tuning or RLHF stage the body describes.
+    not_reported: no account of how the model was built. For an LLM-methods study that changes
+    no weights (a prompting or retrieval method), element 2 is not_triggered and element 1 alone
+    carries the leaf; a description of the prompting or retrieval strategy satisfies it. A list
+    of model names with no step is not a building summary. The leaf is scoped to M and D designs
+    by its tags, so evaluation-only studies never reach it.'
+- id: 2h
+  item_no: 2
+  label: 'Abstract: tasks performed by the LLM, with key inputs and outputs'
+  section: abstract
+  element: abstract_llm_task
+  role: null
+  designs:
+  - M
+  - D
+  - E
+  - H
+  tasks: all
+  paired_with: []
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: true
+  objective_prefilter: false
+  elements_source: checklist_only
+  tripod_ai_analogue: []
+  intent: The abstract says what the final LLM was asked to do, what it was given to work on,
+    and what it returned.
+  required_elements:
+  - id: 2h.e1
+    kind: core
+    text: The abstract names the specific task or tasks the LLM performed (for example medical
+      question answering, summarising discharge notes, extracting medication names, classifying
+      reports, drafting replies to patient messages).
+  - id: 2h.e2
+    kind: core
+    text: The abstract states the key inputs given to the LLM - the kind of text or data it received
+      (clinical notes, radiology reports, patient questions, case vignettes, examination items).
+  - id: 2h.e3
+    kind: core
+    text: The abstract states the key outputs the LLM produced - a label or category, a free-text
+      answer, a summary, a structured extraction, a draft document, a risk estimate.
+  signal_terms:
+  - input
+  - output
+  - generate
+  - extract
+  - summarize
+  - answer
+  - classify
+  - clinical notes
+  - patient messages
+  assessor_notes: 'reported: task, inputs, and outputs all recoverable from the abstract. partial:
+    one or two - the common case is a task named ("summarisation") with the input type clear but
+    nothing on what form the output took, or vice versa. not_reported: none. A single phrase can
+    carry more than one element when it does name them ("GPT-4 generated patient-friendly summaries
+    from discharge notes" gives task, input, and output). The output element needs the form of
+    what the model returned, not the evaluation result; "accuracy was 85%" says nothing about
+    the output. Where several tasks were performed, inputs and outputs are judged for the tasks
+    that carry the main results.'
+- id: 2i
+  item_no: 2
+  label: 'Abstract: evaluation data, endpoint, hold-out status, and performance measures'
+  section: abstract
+  element: abstract_evaluation
+  role: null
+  designs:
+  - M
+  - D
+  - E
+  - H
+  tasks: all
+  paired_with: []
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: true
+  objective_prefilter: false
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - '2.8'
+  - '2.9'
+  intent: The abstract says on what data or population the LLM was evaluated, what endpoint was
+    judged, whether the evaluation data were kept out of any training or tuning, and by which
+    measures performance was assessed.
+  required_elements:
+  - id: 2i.e1
+    kind: core
+    text: The abstract identifies the dataset(s) or population(s) on which the LLM was evaluated.
+  - id: 2i.e2
+    kind: core
+    text: The abstract states the endpoint evaluated - what was judged about the LLM's output
+      (for example correctness against expert labels, presence of a diagnosis, factual accuracy
+      and completeness of summaries, 30-day mortality), and against what reference where one was
+      used.
+  - id: 2i.e3
+    kind: conditional
+    trigger: The authors trained, fine-tuned, or otherwise tuned the LLM on data (including developing
+      prompts, few-shot examples, or retrieval components against a development set) before evaluating
+      it.
+    text: The abstract states whether the evaluation data were held out from that training or
+      tuning.
+  - id: 2i.e4
+    kind: core
+    text: The abstract names the measure(s) used to evaluate LLM performance - for example accuracy,
+      F1, AUROC, ROUGE, BERTScore, Likert ratings by clinicians, error or hallucination rates,
+      or preference rates.
+  signal_terms:
+  - test set
+  - held-out
+  - external validation
+  - evaluated on
+  - reference standard
+  - accuracy
+  - F1
+  - AUROC
+  - ROUGE
+  - rated by
+  assessor_notes: 'reported: every element in the set is met. partial: some but not all - the
+    common pattern is a metric named and an evaluation set identified, with no statement of what
+    endpoint was judged or, for a tuned model, no word on whether the test data were held out.
+    not_reported: none. Element 2 (what was judged) and element 4 (the metric) are distinct: "accuracy"
+    alone is a measure, not an endpoint; "accuracy in identifying pulmonary embolism against radiologist
+    labels" gives both. A measure is identifiable if named outright or unmistakable from a reported
+    statistic. Element 3 is not_triggered for a zero-shot evaluation of an off-the-shelf model
+    in which nothing was tuned on study data; when triggered, words such as "held-out", "unseen",
+    "external", or "independent test set" satisfy it. Unlike TRIPOD+AI 2.9, sample or event counts
+    are not required by this item - do not import them.'
+- id: 2j
+  item_no: 2
+  label: 'Abstract: overall report and interpretation of main results'
+  section: abstract
+  element: abstract_results_interpretation
+  role: null
+  designs:
+  - M
+  - D
+  - E
+  - H
+  tasks: all
+  paired_with: []
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: true
+  objective_prefilter: false
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - '2.11'
+  - '2.12'
+  intent: The abstract reports what the main results were and says what they amount to.
+  required_elements:
+  - id: 2j.e1
+    kind: core
+    text: The abstract reports the main results, giving the values of the principal performance
+      measure(s) where performance was measured quantitatively.
+  - id: 2j.e2
+    kind: core
+    text: The abstract gives an overall interpretation of the main results - what they show about
+      the LLM's performance or suitability for the task.
+  signal_terms:
+  - results
+  - achieved
+  - outperformed
+  - comparable to
+  - conclusion
+  - suggests
+  - demonstrates
+  - may
+  assessor_notes: 'reported: main results with their values, plus an interpretive statement. partial:
+    one of the two - results with no conclusion, or a conclusion with only qualitative results
+    ("GPT-4 performed well") where the study measured performance numerically. not_reported: neither.
+    Confidence intervals are not required by this item - do not import the TRIPOD+AI 2.11 requirement.
+    For a study whose main results are qualitative (e.g. a thematic analysis of outputs), a substantive
+    qualitative statement of the findings satisfies element 1. Judge presence, not whether the
+    interpretation is warranted; a closing sentence that only restates a number is not an interpretation.'
+- id: 2k
+  item_no: 2
+  label: 'Abstract: broader implications or concerns'
+  section: abstract
+  element: abstract_implications
+  role: null
+  designs:
+  - M
+  - D
+  - E
+  - H
+  tasks: all
+  paired_with: []
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: true
+  objective_prefilter: false
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - '2.12'
+  intent: The abstract states explicitly what the results mean beyond the study itself - for practice,
+    patients, safety, equity, or deployment - or what concerns they raise.
+  required_elements:
+  - id: 2k.e1
+    kind: core
+    text: The abstract explicitly states at least one broader implication of the results (for
+      clinical practice, workflow, policy, patients, or future deployment) or at least one concern
+      they raise (such as safety risks, hallucinations, bias, inequity, or the need for oversight
+      before use).
+  signal_terms:
+  - implications
+  - concerns
+  - caution
+  - safety
+  - before clinical deployment
+  - oversight
+  - could reduce
+  - bias
+  assessor_notes: 'This leaf carries a single required element, so it is BINARY: partial is unreachable
+    and must not be returned. reported: an explicit statement that reaches beyond the numbers
+    to what the findings imply for practice or deployment, or to a concern they raise ("errors
+    that could harm patients were found in 8% of outputs, underscoring the need for clinician
+    review"). not_reported: no such statement - an abstract that ends on an interpretation of
+    performance alone ("GPT-4 accurately classified reports") meets 2j but not this leaf. The
+    same sentence may satisfy both 2j and 2k when it both interprets the result and states an
+    implication. A generic call for "further research" with no stated implication or concern does
+    not satisfy this leaf.'
+- id: 2l
+  item_no: 2
+  label: 'Abstract: registration number and registry'
+  section: abstract
+  element: abstract_registration
+  role: null
+  designs:
+  - H
+  tasks: all
+  paired_with: []
+  applicability: conditional
+  applicability_rule: 'Not applicable when registration is not relevant to the study: the manuscript
+    reports no registration anywhere AND the study does not prospectively enrol human participants
+    to receive, use, or be exposed to the LLM (it is not a clinical trial or prospective interventional/deployment
+    study). Applicable whenever the manuscript reports a registration anywhere, or the study is
+    a prospective study enrolling participants for which registration is customary, whether or
+    not it was registered.'
+  abstract_supportable: true
+  objective_prefilter: true
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - '2.13'
+  intent: Where registration is relevant, the abstract gives the study's registration number together
+    with the name of the registry or repository that holds the record.
+  required_elements:
+  - id: 2l.e1
+    kind: core
+    text: The abstract reports the registration number and the name of the registry or repository
+      it belongs to.
+  signal_terms:
+  - registered
+  - NCT
+  - ClinicalTrials.gov
+  - ISRCTN
+  - Open Science Framework
+  - OSF
+  - registration number
+  - trial registration
+  assessor_notes: 'This leaf carries a single required element, so it is BINARY: partial is unreachable
+    and must not be returned. Number and registry name are bound into one requirement, so both
+    must appear in the abstract. reported: an identifier and the register or repository holding
+    it both appear ("ClinicalTrials.gov NCT01234567"; an NCT number alone is accepted as naming
+    its registry by its prefix). not_reported: a registered or prospective-participant study whose
+    abstract gives no registration, a claim of registration with no identifier, or an identifier
+    with no register. Unlike TRIPOD+AI 2.13, the item says "if relevant", so a retrospective or
+    benchmark study that reports no registration anywhere is not_applicable rather than not_reported;
+    state the applicability rule when returning not_applicable. A study that was registered must
+    give the registration in the abstract - registration reported only in the body earns no credit
+    here.'
+- id: 3a
+  item_no: 3
+  label: Healthcare context or use case and rationale, with reference to existing approaches and
+    models
+  section: introduction
+  element: context_rationale
+  role: null
+  designs:
+  - M
+  - D
+  - E
+  - H
+  tasks: all
+  paired_with: []
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: false
+  objective_prefilter: false
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - 3a
+  intent: The introduction explains the healthcare context and use case the LLM is meant to serve,
+    says why the LLM is being developed or evaluated, and places the work alongside existing approaches
+    and models for the same problem.
+  required_elements:
+  - id: 3a.e1
+    kind: core
+    text: The healthcare context and use case are explained - the setting and the kind of use
+      the LLM addresses (for example administrative, diagnostic, therapeutic, or clinical workflow),
+      clearly enough that a reader knows what problem it is applied to.
+  - id: 3a.e2
+    kind: core
+    text: The reason for developing or evaluating the LLM for this use is set out.
+  - id: 3a.e3
+    kind: core
+    text: Existing approaches or models for this use case - earlier LLM studies, other NLP or
+      machine-learning methods, or current manual or rule-based practice - are referenced, or
+      the manuscript states that none exist.
+  signal_terms:
+  - use case
+  - clinical workflow
+  - documentation burden
+  - previous studies
+  - prior work
+  - existing models
+  - natural language processing
+  - gap
+  - rationale
+  assessor_notes: 'Element 3 is satisfied by references to prior approaches or models for this
+    use case or by an explicit statement that there are none; only silence fails it. References
+    to LLMs in general (e.g. a citation for GPT-4''s release or to LLMs passing licensing exams)
+    without any prior work on this use case do not satisfy it. Element 1 needs the use case, not
+    just the domain: "LLMs are transforming medicine" sets no use case. reported: all three -
+    context and use case, a stated rationale, and existing approaches or models referenced or
+    declared absent. partial: one or two of the three - the common pattern is context and rationale
+    with no prior work for the task. not_reported: none of the three.'
+- id: 3b
+  item_no: 3
+  label: Target population, intended use in the care pathway, and intended users
+  section: introduction
+  element: intended_use
+  role: null
+  designs:
+  - E
+  - H
+  tasks: all
+  paired_with:
+  - 19d
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: false
+  objective_prefilter: false
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - 3b
+  intent: The introduction describes whom the LLM is for, what it is meant to do and where it
+    would sit in the care pathway or workflow relative to current practice, and who is expected
+    to use it.
+  required_elements:
+  - id: 3b.e1
+    kind: core
+    text: The target population is reported - the patients or groups whose care the LLM's use
+      concerns (for example adults attending an emergency department, patients with a given condition,
+      people seeking health information online).
+  - id: 3b.e2
+    kind: core
+    text: The intended use of the LLM is reported together with where it would sit in the care
+      pathway or workflow - the task or decision it supports and the point at which it would be
+      used, relative to how the task is done in current practice.
+  - id: 3b.e3
+    kind: core
+    text: The people expected to use the LLM are named - healthcare professionals (specified where
+      possible), patients, the public, administrators, or others.
+  signal_terms:
+  - intended use
+  - intended users
+  - care pathway
+  - workflow
+  - clinicians
+  - patients
+  - decision support
+  - current practice
+  - at the point of
+  assessor_notes: 'Element 2 needs both halves - what the LLM is meant to do and where in the
+    pathway or workflow it would be used - so a purpose with no position, or a position with no
+    purpose, fails it. For an administrative or documentation use case, the workflow step the
+    LLM would occupy (e.g. drafting the discharge summary before physician sign-off) stands in
+    for the care-pathway position. The item''s phrase about intended users "in current gold standard
+    practices" is read as asking that use be placed against current practice; it is folded into
+    element 2 and not scored separately. reported: all three. partial: one or two, most often
+    a population and a broad purpose ("to assist clinicians") with no position in the pathway.
+    not_reported: none; an LLM presented purely as a benchmark result with no intended use scores
+    not_reported here even when the population is obvious from the data.'
+- id: '4'
+  item_no: 4
+  label: Study objectives, including development, fine-tuning, or validation stage
+  section: introduction
+  element: objectives
+  role: null
+  designs:
+  - M
+  - D
+  - E
+  - H
+  tasks: all
+  paired_with: []
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: false
+  objective_prefilter: true
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - '4'
+  intent: The study states its objectives outright, and that statement settles whether the work
+    is the initial development of an LLM, its fine-tuning or other adaptation, its validation
+    or evaluation, or more than one of these stages.
+  required_elements:
+  - id: 4.e1
+    kind: core
+    text: The study objectives are stated explicitly, and the statement says which stage or stages
+      of LLM work the study covers - initial development, fine-tuning or other adaptation (including
+      prompt engineering or alignment), validation/evaluation, or a combination.
+  signal_terms:
+  - objective
+  - aim
+  - we aimed
+  - the purpose of this study
+  - we sought to
+  - to evaluate
+  - to fine-tune
+  - to develop
+  assessor_notes: 'This leaf carries a single required element, so it is BINARY: partial is unreachable
+    and must not be returned. reported: an explicit objectives statement that also settles the
+    stage(s) - development, fine-tuning/adaptation, evaluation, or several. not_reported: no explicit
+    objectives statement, or one that leaves the stage to be inferred ("we explored the potential
+    of LLMs for X"). Score this leaf on the main text (typically the end of the introduction);
+    the objectives sentence in the abstract is scored under 2c, not here.'
+- id: 5a
+  item_no: 5
+  label: Data sources for the training, tuning and evaluation data, with rationale
+  section: methods
+  element: data_sources
+  role: null
+  designs:
+  - M
+  - D
+  - E
+  - H
+  tasks: all
+  paired_with: []
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: false
+  objective_prefilter: false
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - 5a
+  intent: The report says where the text came from at each stage that the study involves - the
+    corpus the LLM was trained on, any data the authors used to tune it, and the data on which
+    it was evaluated - keeping those stages distinct, and explains why the study's own datasets
+    were chosen.
+  required_elements:
+  - id: 5a.e1
+    kind: core
+    text: The source of the data the LLM was trained on is identified (for example web corpora,
+      published literature, clinical notes, or EHR data). For an LLM the authors did not build,
+      a reference to the developer's documentation of its training data, or an explicit statement
+      that the training data are undisclosed or unknown, satisfies this element.
+  - id: 5a.e2
+    kind: conditional
+    trigger: The authors themselves tuned the model in this study - fine-tuning, continued pre-training,
+      instruction tuning, reward modelling, preference alignment, or parameter-efficient tuning
+      such as LoRA.
+    text: The source of the data used for that tuning is identified, and is distinguishable from
+      the source of the evaluation data.
+  - id: 5a.e3
+    kind: core
+    text: The source of the data on which the LLM was evaluated or applied in this study is identified
+      - for example a named EHR extract and institution, a clinical trial dataset, a published
+      benchmark, exam questions, or cases or vignettes written for the study.
+  - id: 5a.e4
+    kind: core
+    text: A reason is given for using the study's own datasets (the evaluation data and any tuning
+      data) - why these data suit the task or use case.
+  signal_terms:
+  - trained on
+  - pre-training corpus
+  - training data
+  - fine-tuned on
+  - benchmark
+  - MIMIC
+  - electronic health records
+  - publicly available dataset
+  - training data are not publicly disclosed
+  - we selected this dataset because
+  assessor_notes: 'reported: every element in the set is present - the training-data source (directly,
+    by reference, or as declared unknown), the tuning-data source where the authors tuned, the
+    evaluation-data source, and a rationale for the study''s own data. partial: some but not all;
+    the usual partial names the evaluation dataset and gives a reason for it but says nothing
+    at all about what the LLM was trained on. not_reported: none. STAGES: the item asks for sources
+    "separately" for each stage the study has. An evaluation-only study has no tuning stage of
+    its own, so e2 is not triggered; but every study uses a model that was trained on SOMETHING,
+    so e1 is always required. Tuning done by the model''s developer (for example the instruction
+    tuning behind a chat model) does not trigger e2 - it falls under e1 and the existing-LLM rule.
+    In a de novo development study (D) the authors'' own pre-training corpus must be described
+    directly under e1. EXISTING-LLM RULE for e1: for a model the authors did not build, e1 is
+    met by (a) a description of the training data, (b) a reference offered FOR the training data
+    or development details (for example "see the model card / technical report for training data"),
+    or (c) an explicit statement that the training data are not disclosed or unknown - the checklist
+    itself lists "unknown" as an acceptable answer. A citation attached only to the model''s name,
+    with nothing said about training data, does not meet e1. e3 must identify the evaluation source
+    in this manuscript; a pointer to a benchmark paper is enough when the benchmark is named.
+    e4 concerns only data the authors chose; no rationale is needed for a third-party model''s
+    pre-training corpus. Representativeness is not demanded by this item (unlike TRIPOD+AI 5a)
+    and must not be required.'
+- id: 5b
+  item_no: 5
+  label: Description of the data points and their distribution, with dataset descriptors
+  section: methods
+  element: data_description
+  role: null
+  designs:
+  - M
+  - D
+  - E
+  - H
+  tasks: all
+  paired_with: []
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: false
+  objective_prefilter: false
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - 20b
+  intent: The report says what one unit of the data is, describes how those units are distributed
+    both in numbers and in kind, and states descriptors such as the language and country of origin,
+    so a reader can tell what text the LLM actually saw.
+  required_elements:
+  - id: 5b.e1
+    kind: core
+    text: The relevant data points are identified - what a single unit of the data is (a clinical
+      note, a report, a question, a patient record, a conversation) and which of its fields or
+      contents were used.
+  - id: 5b.e2
+    kind: core
+    text: The distribution of the data is described quantitatively - for example the number of
+      items, their length in words or tokens, the counts per category, label, specialty or source.
+  - id: 5b.e3
+    kind: core
+    text: The data are described qualitatively - for example the document types, clinical topics
+      or specialties covered, question formats, or the nature and style of the text.
+  - id: 5b.e4
+    kind: core
+    text: Further descriptors of the dataset are given, including at least the language(s) of
+      the text and its geographic or institutional origin.
+  signal_terms:
+  - number of notes
+  - tokens
+  - word count
+  - median length
+  - distribution
+  - note types
+  - English-language
+  - from a single academic medical center
+  - questions spanning
+  - Table 1
+  assessor_notes: 'SCOPE: the datasets the study itself used - evaluation data, any tuning data,
+    any prompt-development data, and in a de novo development study (D) the authors'' own training
+    corpus. The pre-training corpus of a third-party model is outside this leaf; it is handled
+    by 5a.e1 under the existing-LLM rule. reported: all four elements present for the study''s
+    datasets. partial: some present; the common partial gives a count of items (e2) and a general
+    description (e3) but never states language or origin, or describes content without any numbers.
+    not_reported: the dataset is named but not described at all. A count alone without any distributional
+    detail (length, category or source breakdown) does not meet e2. For e4, language may be read
+    from an explicit statement only, not inferred from the fact that the paper is in English;
+    origin is met by naming the institution, health system, country or region. A named public
+    benchmark whose language and origin the manuscript states, or which it describes as for example
+    "US medical licensing questions", meets e4. Patient demographics are not required here (that
+    belongs to 16b); do not import TRIPOD+AI 20b''s demographic and missing-data requirements.
+    Descriptions in ingested supplementary material count.'
+- id: 5c
+  item_no: 5
+  label: Date range of the text used for training, tuning and evaluation
+  section: methods
+  element: data_dates
+  role: null
+  designs:
+  - M
+  - D
+  - E
+  - H
+  tasks: all
+  paired_with: []
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: false
+  objective_prefilter: true
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - 5b
+  intent: The report pins down the calendar span of the text at each stage - the training data
+    behind the LLM, any tuning data, and the evaluation data - so a reader can judge temporal
+    relevance and the risk that evaluation items leaked into training.
+  required_elements:
+  - id: 5c.e1
+    kind: core
+    text: The date span of the text the LLM was trained on is given. For an LLM the authors did
+      not build, a stated training-data or knowledge cut-off date with a reference to the developer's
+      documentation, or an explicit statement that the dates are not available, satisfies this
+      element.
+  - id: 5c.e2
+    kind: conditional
+    trigger: The authors themselves tuned the model in this study (fine-tuning, continued pre-training,
+      instruction tuning, reward modelling or preference alignment).
+    text: The dates of the oldest and newest text in the tuning or reward-modelling data are stated.
+  - id: 5c.e3
+    kind: core
+    text: The date of the oldest text in the evaluation data is stated (the start of the collection
+      window).
+  - id: 5c.e4
+    kind: core
+    text: The date of the newest text in the evaluation data is stated (the end of the collection
+      window).
+  signal_terms:
+  - knowledge cutoff
+  - training data up to
+  - notes written between
+  - from January 2018 to
+  - collected between
+  - questions released in
+  - published after the training cutoff
+  - dates are not publicly available
+  assessor_notes: 'reported: every element in the set is present. partial: some; the standard
+    partial gives the evaluation window but says nothing about the model''s training dates, or
+    cites a knowledge cut-off with no evaluation dates. not_reported: no dates at all. STAGES:
+    e2 applies only when the authors tuned the model; an evaluation-only study drops it. e1 is
+    always required because every model was trained on text from some period. EXISTING-LLM RULE
+    for e1: developers usually publish only a cut-off, so for a third-party model the cut-off
+    date with a reference, or an explicit statement that training dates are unavailable, meets
+    e1; the oldest date is not demanded in that case. In a de novo development study (D) both
+    ends of the authors'' own pre-training corpus are required. e1 and 6a.e3 may be met by the
+    same sentence. For e3 and e4, as in TRIPOD+AI 5b, a date supplied by a cited source counts,
+    and a date fixed unambiguously by a named data release (for example "the 2023 USMLE sample
+    exam", or "MIMIC-IV, 2008-2019") meets both. For items written by the authors for the study
+    (vignettes, synthetic cases), a stated creation period meets e3 and e4. A single year or a
+    one-sided bound ("notes up to 2021") meets only the end it states. Dates of when the study
+    was CONDUCTED or when the LLM was queried are not dates of the text and do not meet e3 or
+    e4 (the query date belongs to 7c).'
+- id: 5d
+  item_no: 5
+  label: Data pre-processing and quality checking, and its consistency across corpora, institutions
+    and groups
+  section: methods
+  element: data_preparation
+  role: null
+  designs:
+  - M
+  - D
+  - E
+  - H
+  tasks: all
+  paired_with: []
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: false
+  objective_prefilter: false
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - '7'
+  intent: The report sets out what was done to the text before it reached the LLM and how its
+    quality was checked, and says whether that processing was applied alike across text corpora,
+    institutions and relevant sociodemographic groups.
+  required_elements:
+  - id: 5d.e1
+    kind: core
+    text: The pre-processing and quality-checking steps applied to the data are described - for
+      example de-identification, cleaning, de-duplication, filtering, truncation or chunking to
+      fit the context window, format conversion, or checks for errors or for overlap with training
+      data - or the manuscript states that the text was used as is.
+  - id: 5d.e2
+    kind: core
+    text: It is stated whether the pre-processing and quality checking were applied in the same
+      way across text corpora, institutions and relevant sociodemographic groups. A general statement
+      that the same processing was applied to all of the data satisfies this element.
+  signal_terms:
+  - pre-processing
+  - de-identified
+  - deidentification
+  - cleaned
+  - removed duplicates
+  - truncated
+  - chunked
+  - quality check
+  - contamination
+  - same pipeline was applied
+  assessor_notes: 'Two core elements, as in TRIPOD+AI 7. reported: the processing steps are described
+    AND their consistency across corpora, institutions or groups is addressed. partial: exactly
+    one, almost always the steps described with no word on consistency. not_reported: neither.
+    SCOPE: the data the study itself handled; pre-processing of a third-party model''s pre-training
+    corpus by its developer is not required here (in a de novo development study the authors''
+    own corpus pipeline is in scope). An explicit statement that the text was entered without
+    modification meets e1, but silence does not. Applying a de-identification tool, a regular-expression
+    filter, or the manual removal of images or tables each counts as a described step. e2 is core
+    even for a single-source study: a sentence that all items were processed identically satisfies
+    it; it cannot be inferred from the pipeline description alone. Preprocessing done specifically
+    before summarisation is also scored at item 10, but satisfies 5d too. Ingested supplementary
+    material counts.'
+- id: 5e
+  item_no: 5
+  label: Handling of missing and imbalanced data, and reasons for omitting data
+  section: methods
+  element: missing_imbalanced_data
+  role: null
+  designs:
+  - M
+  - D
+  - E
+  - H
+  tasks: all
+  paired_with: []
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: false
+  objective_prefilter: false
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - '11'
+  - '13'
+  intent: The report says what was done about missing data and about imbalance in the data, and
+    gives the reasons for any data that were left out.
+  required_elements:
+  - id: 5e.e1
+    kind: core
+    text: The handling of missing data is stated - missing text, fields, documents or reference-standard
+      labels - for example exclusion, imputation, or passing the incomplete record to the LLM
+      as is; a clear statement that nothing was missing also satisfies this element.
+  - id: 5e.e2
+    kind: core
+    text: The handling of imbalance in the data is stated - for example stratified or balanced
+      sampling, class weighting, over- or under-sampling, or an explicit statement that the data
+      were used with their natural distribution and not rebalanced.
+  - id: 5e.e3
+    kind: conditional
+    trigger: Some data were omitted - items, documents, questions, patients or records excluded
+      from the dataset or the analysis.
+    text: The reasons for omitting those data are given.
+  signal_terms:
+  - missing
+  - incomplete
+  - excluded
+  - imbalanced
+  - class imbalance
+  - balanced sample
+  - stratified sampling
+  - natural distribution
+  - questions with images were excluded
+  - no missing data
+  assessor_notes: 'reported: e1 and e2 are both met and, if any data were omitted, the reasons
+    are given. partial: some but not all; the common partial explains exclusions (e3) but says
+    nothing about missing values or imbalance. not_reported: none. e1: as in TRIPOD+AI 11, a clear
+    statement that no data were missing meets it; if missingness cannot be told from the manuscript,
+    e1 is absent. Exclusion of records BECAUSE they were incomplete is a missing-data approach
+    and meets e1 (and e3 if the reason is stated). Failed, refused or unparseable LLM OUTPUTS
+    are not missing input data; their handling is credited under 6d, not here. e2: the item makes
+    imbalance handling unconditional (unlike TRIPOD+AI 13, which applies only when a rebalancing
+    method was used), so silence on imbalance is absent, not not_applicable; an explicit "we did
+    not rebalance" or "sampled to equal numbers per class" both meet it. For a generative task
+    with no classes, a statement about how the data were balanced across categories such as topics,
+    note types or sources meets e2. A mere table of class counts, with nothing said about handling,
+    does not meet e2 (it may count for 5b.e2). e3 is not triggered when no data were omitted;
+    exclusion criteria stated as eligibility criteria count as reasons.'
+- id: 6a
+  item_no: 6
+  label: LLM name, version, and last date of training
+  section: methods
+  element: model_identification
+  role: null
+  designs:
+  - M
+  - D
+  - E
+  - H
+  tasks: all
+  paired_with: []
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: false
+  objective_prefilter: false
+  elements_source: checklist_only
+  tripod_ai_analogue: []
+  intent: Every LLM used is identified precisely enough to be retrieved again - by name and specific
+    version - together with the date its training ended, so a reader knows exactly which model
+    produced the results and what it could have known.
+  required_elements:
+  - id: 6a.e1
+    kind: core
+    text: The name of each LLM used is given.
+  - id: 6a.e2
+    kind: core
+    text: The specific version of each LLM is given - an API snapshot identifier (for example
+      a dated model string), a release or checkpoint name with parameter size and variant, or,
+      for a consumer chat interface, the dated release in use at the time.
+  - id: 6a.e3
+    kind: core
+    text: The last date of training (the training-data or knowledge cut-off) of each LLM is given.
+      For an LLM the authors did not build, a reference to the developer's documentation of this
+      date, or an explicit statement that it is not available, satisfies this element.
+  signal_terms:
+  - gpt-4-0613
+  - gpt-4o-2024-05-13
+  - Llama-3-70B-Instruct
+  - checkpoint
+  - model version
+  - knowledge cutoff
+  - training data up to
+  - accessed via the API
+  - version released on
+  assessor_notes: 'reported: name, version and last training date given for every LLM in the study.
+    partial: one or two of the three, or all three for some models but not others; the usual partial
+    is a name with a version and no cut-off date. not_reported: no LLM is identified at all (rare).
+    e2: a family or product name alone ("ChatGPT", "GPT-4", "Llama 2", "Gemini") is NOT a version;
+    it needs the snapshot string, parameter size and variant, checkpoint, or for a web chat interface
+    a dated release (for example "ChatGPT, May 24 2023 version"). A query date alone does not
+    identify the version and belongs to 7c. EXISTING-LLM RULE for e3: the cut-off with a reference
+    to developer documentation, or an explicit statement that it is not available, meets e3; a
+    cut-off stated without any reference also meets it. "Last date of training" may be read as
+    either the training-data cut-off or the date training finished; accept either. For a de novo
+    or authors-fine-tuned model, the date of the authors'' own final training run or data cut-off
+    is required. e3 can be met by the same sentence as 5c.e1. When several LLMs are compared,
+    an element is met only if it is met for each of them; baselines that are not LLMs are outside
+    this leaf.'
+- id: 6b
+  item_no: 6
+  label: LLM development process - architecture, training, fine-tuning and alignment
+  section: methods
+  element: model_development
+  role: null
+  designs:
+  - M
+  - D
+  tasks: all
+  paired_with: []
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: false
+  objective_prefilter: false
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - 12c
+  intent: The report describes how the LLM came to be - its architecture, how it was trained,
+    how it was fine-tuned, and how and toward what goals it was aligned - in the authors' own
+    words where they did the work, and by reference to the developer where they did not.
+  required_elements:
+  - id: 6b.e1
+    kind: core
+    text: The architecture of the LLM is described - for example decoder-only transformer, parameter
+      count, context length, or a retrieval or adapter component the authors added.
+  - id: 6b.e2
+    kind: core
+    text: The training of the LLM is described - for example pre-training objective, data volume,
+      steps or epochs, optimiser and key hyperparameters.
+  - id: 6b.e3
+    kind: conditional
+    trigger: The model was fine-tuned, whether by the authors or by its developer (for example
+      supervised fine-tuning, instruction tuning, continued pre-training, LoRA).
+    text: The fine-tuning procedure is described - method, data volume and key hyperparameters
+      such as learning rate, epochs and batch size.
+  - id: 6b.e4
+    kind: conditional
+    trigger: The model underwent an alignment step, whether by the authors or by its developer
+      (for example RLHF, direct preference optimisation, constitutional methods).
+    text: The alignment strategy is named and described.
+  - id: 6b.e5
+    kind: conditional
+    trigger: The model underwent an alignment step, whether by the authors or by its developer.
+    text: The goals the alignment was meant to achieve are stated (for example helpfulness, honesty,
+      harmlessness, clinical safety).
+  signal_terms:
+  - architecture
+  - decoder-only
+  - parameters
+  - pre-trained
+  - fine-tuned
+  - LoRA
+  - learning rate
+  - epochs
+  - RLHF
+  - direct preference optimization
+  assessor_notes: 'Applies to methods (M) and de novo development (D) studies only. reported:
+    every element in the set is present. partial: some; the usual partial describes the authors''
+    own fine-tuning in detail but says nothing about the base model''s architecture, training
+    or alignment. not_reported: none. EXISTING-LLM RULE: for any part of development the authors
+    did not do themselves (the base model''s architecture and pre-training, and developer-side
+    instruction tuning or RLHF), the element is met by a reference to the developer''s documentation
+    offered for those details (technical report, model card) or an explicit statement that the
+    details are not available. A citation attached only to the model''s name, with nothing said
+    about development, does not meet the elements. For the authors'' OWN fine-tuning or alignment,
+    direct description is required; a reference does not substitute. Triggers: e3 fires when the
+    model used was fine-tuned by anyone - which includes every instruction-tuned chat model -
+    and does not fire for a plain base model used with no tuning; e4 and e5 fire when anyone aligned
+    the model, which includes commercial chat models. A study that adds a method around a frozen
+    model (for example retrieval augmentation) meets e1 by describing that added component plus
+    the existing-LLM rule for the base model. Tuning hyperparameters reported only in ingested
+    supplementary material count. Evaluation of instruction tuning or alignment (instructions,
+    interface, evaluators) belongs to item 11, not here.'
+- id: 6c
+  item_no: 6
+  label: How text was generated - prompting, output consistency, and inference settings
+  section: methods
+  element: text_generation
+  role: null
+  designs:
+  - M
+  - D
+  - E
+  tasks: all
+  paired_with: []
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: false
+  objective_prefilter: false
+  elements_source: checklist_only
+  tripod_ai_analogue: []
+  intent: The report explains how outputs were obtained from the LLM - through what route and
+    workflow, with what prompting, how many times per input and how consistency was handled, and
+    with which inference settings where those could be set - so the generation step could be repeated.
+  required_elements:
+  - id: 6c.e1
+    kind: core
+    text: The route and workflow by which text was generated are described - for example a vendor
+      API, a web chat interface, or local inference with a named library - and whether generation
+      was a single call, a multi-step chain, or retrieval-augmented.
+  - id: 6c.e2
+    kind: conditional
+    trigger: The LLM was given prompts or instructions to produce its outputs (as opposed to,
+      for example, a fine-tuned classification head read without prompting).
+    text: The prompting applied at generation is described - for example zero-shot or few-shot,
+      chain-of-thought, a system prompt or role - with the prompt text given or a resolvable pointer
+      to it.
+  - id: 6c.e3
+    kind: core
+    text: The number of times each input was submitted is stated and, where it was more than once,
+      how the consistency of outputs was assessed or how differing outputs were reconciled (for
+      example majority vote, first response, agreement statistic).
+  - id: 6c.e4
+    kind: conditional
+    trigger: Inference settings could be set in the route used (an API or local inference, not
+      a consumer chat interface that exposes no such settings).
+    text: The inference settings are reported - at least the temperature or decoding method, with
+      others such as seed, top-p, maximum output length and penalties where they were set - or
+      it is stated that the provider's defaults were used.
+  signal_terms:
+  - temperature
+  - top_p
+  - max tokens
+  - seed
+  - greedy decoding
+  - zero-shot
+  - few-shot
+  - chain-of-thought
+  - system prompt
+  - each prompt was submitted three times
+  assessor_notes: 'Applies to M, D and E designs. reported: every element in the set is present.
+    partial: some; the common partial reports the prompt and the temperature but never says how
+    many runs per input were made, or says the web interface was used and gives the prompt with
+    no word on repetition. not_reported: none. "As relevant" in the item attaches to the inference
+    settings: e4 drops out when the access route exposed no settings (a consumer chat interface),
+    but e1 must then say that interface was used. "Default parameters were used" meets e4; a temperature
+    alone also meets it. e2 asks for the prompting as applied; how the prompt was designed and
+    selected belongs to 9a, and the data used to develop prompts to 9b - do not require them here.
+    A prompt given only in ingested supplementary material, or in a named repository with a resolvable
+    link, meets e2; "prompts available on request" does not. e3: an explicit single run per input
+    meets it ("each question was asked once in a new chat"); silence on repetition is absent;
+    reporting repeated runs without saying how consistency was handled is absent. Starting each
+    query in a fresh session is a workflow detail for e1, not a consistency statement.'
+- id: 6d
+  item_no: 6
+  label: Initial and post-processed output of the LLM
+  section: methods
+  element: model_output
+  role: null
+  designs:
+  - M
+  - D
+  - E
+  - H
+  tasks: all
+  paired_with: []
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: false
+  objective_prefilter: false
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - '15'
+  intent: The report states what the LLM handed back in its raw form and what was done to turn
+    that raw output into the output that was analysed.
+  required_elements:
+  - id: 6d.e1
+    kind: core
+    text: The form of the LLM's initial output is stated - for example free text, a single label
+      or answer option, structured JSON, a numeric score, or token probabilities.
+  - id: 6d.e2
+    kind: core
+    text: The post-processed output used in the analysis, and how it was obtained from the initial
+      output, are described - for example extracting the answer letter, mapping text to categories
+      by rule or by human reviewers, parsing JSON, normalising scores - or it is stated that the
+      raw output was analysed without further processing.
+  signal_terms:
+  - output format
+  - free-text response
+  - JSON
+  - parsed
+  - extracted the answer
+  - mapped to
+  - regular expression
+  - log probabilities
+  - responses were coded
+  - unparseable
+  assessor_notes: 'Two core elements. reported: both the initial output form and the processing
+    into the analysed output (or an explicit no-processing statement) are described. partial:
+    exactly one, typically the requested output format ("answer with A-E") with no word on how
+    responses that did not follow it were turned into an answer. not_reported: neither. A requested
+    format in the prompt meets e1 only if the paper presents it as what the model returned; otherwise
+    read e1 from any statement of what came back. Handling of refusals, invalid or unparseable
+    outputs is part of e2: if such outputs plainly occurred and their treatment is not stated,
+    e2 is absent. When outputs were scored directly by human raters with no transformation, a
+    statement that the raw text was rated meets e2. Unlike TRIPOD+AI 15, classification rationale
+    and thresholds are not scored here - they belong to 6e.'
+- id: 6e
+  item_no: 6
+  label: Classification details and rationale, and how probabilities and thresholds were derived
+  section: methods
+  element: classification
+  role: null
+  designs:
+  - M
+  - D
+  - E
+  - H
+  tasks:
+  - C
+  - OF
+  paired_with: []
+  applicability: conditional
+  applicability_rule: not_applicable only when the study neither assigns categories (classes,
+    labels, answer options, risk groups) from the LLM output nor derives probabilities from it
+    - in practice almost never for a classification or outcome-forecasting task. Silence about
+    how classes were defined in a study that plainly classifies is not_reported, not not_applicable.
+  abstract_supportable: false
+  objective_prefilter: false
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - '15'
+  intent: Where the LLM's output is turned into classes, the report defines those classes, says
+    why the classification was set up that way, and - where probabilities were involved - explains
+    how they were obtained and how any cut-off was chosen.
+  required_elements:
+  - id: 6e.e1
+    kind: conditional
+    trigger: The LLM's output is used to assign categories (classes, labels, answer options, risk
+      groups).
+    text: The classification is described - the set of categories and how each LLM output is assigned
+      to one of them.
+  - id: 6e.e2
+    kind: conditional
+    trigger: The LLM's output is used to assign categories.
+    text: A reason is given for the classification - why these categories, or why the outcome
+      was framed as a classification (for example a clinical standard, guideline grading, or the
+      exam's answer format).
+  - id: 6e.e3
+    kind: conditional
+    trigger: Probabilities or confidence scores were derived from the LLM (token log-probabilities,
+      verbalised confidence, frequency across repeated samples, or a classification head).
+    text: How those probabilities were determined is described.
+  - id: 6e.e4
+    kind: conditional
+    trigger: A threshold was applied to a probability or score to assign classes.
+    text: The threshold value is stated together with how it was identified (for example pre-specified,
+      Youden index, fixed sensitivity, clinical convention).
+  signal_terms:
+  - classified as
+  - categories
+  - label
+  - log probabilities
+  - confidence score
+  - threshold
+  - cutoff
+  - Youden
+  - binary
+  - answer options
+  assessor_notes: 'Tags restrict this leaf to classification (C) and outcome-forecasting (OF)
+    tasks; multiple-choice question answering counts as classification. reported: every triggered
+    element is met. partial: some are; the usual partial lists the categories (e1) with no reason
+    for them (e2), or states a threshold with no basis. not_reported: the study plainly classifies
+    but none of the triggered elements is met. e2 is met by any stated basis for the category
+    scheme, including adopting an established grading system or a benchmark''s answer format;
+    it is not met by the category list alone. TRIGGER for e3 and e4, as in TRIPOD+AI 15: what
+    fires them is how the LLM''s output was actually used, not the presence of sensitivity or
+    specificity in the results. An LLM that answers with a label directly has no probability and
+    no threshold, so e3 and e4 drop out; reporting performance at an operating point does not
+    by itself trigger e4. If a probability-only forecasting study never assigns classes, e1 and
+    e2 drop out and the leaf rests on e3 (and e4 if any cut-off was used). The raw output form
+    itself is scored at 6d.'
+- id: 7a
+  item_no: 7
+  label: Metrics for the quality of generated text, including error presence and type
+  section: methods
+  element: generative_output_metrics
+  role: method
+  designs:
+  - M
+  - D
+  - E
+  - H
+  tasks:
+  - QA
+  - IR
+  - DG
+  - SS
+  - MT
+  paired_with:
+  - '17'
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: false
+  objective_prefilter: false
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - 12e
+  intent: For free-text outputs, the methods name the measures used to judge the quality of what
+    the LLM generated (for example correctness, relevance, consistency, completeness), say how
+    errors in the outputs were detected and categorised, and identify the reference against which
+    outputs were judged.
+  required_elements:
+  - id: 7a.e1
+    kind: core
+    text: The measures used to quantify the quality of the generated outputs are named, whether
+      automated (for example ROUGE, BLEU, BERTScore, exact match, F1) or human-rated dimensions
+      (for example accuracy, relevance, completeness, consistency, fluency) with their scale.
+  - id: 7a.e2
+    kind: core
+    text: The manuscript describes how errors in the generated outputs were identified and what
+      kinds of error were counted or classified (for example factual errors, hallucinations, omissions,
+      potentially harmful content).
+  - id: 7a.e3
+    kind: core
+    text: The gold standard or reference that outputs were compared against is identified, for
+      example reference summaries or answers written by experts, an answer key, source documents,
+      or expert judgement against stated criteria.
+  signal_terms:
+  - ROUGE
+  - BERTScore
+  - accuracy
+  - completeness
+  - hallucination
+  - factual errors
+  - omissions
+  - error taxonomy
+  - reference answers
+  - Likert scale
+  assessor_notes: 'Three core elements. Score only for studies with a long-form generative task
+    (QA, IR, DG, SS, MT); a leaf outside those tasks is out of scope by the task tag, not not_applicable.
+    reported: quality measures are named (e1), error detection with some statement of the error
+    types considered is described (e2), and the reference standard is identified (e3). partial:
+    any proper subset; the common pattern is automated overlap metrics against reference texts
+    (e1, e3) with nothing on errors (e2), or a human accuracy rating with no error typology. not_reported:
+    no measure of output quality is specified in the methods. A single generic "accuracy" for
+    free text satisfies e1 only if the manuscript says how accuracy was judged. Measures reported
+    only in the results with no methods description still count as naming the measure for e1,
+    but do not supply e2 unless the error categories are stated. Consistency across repeated generations,
+    if measured, counts toward e1. Judge whether the measures are named, never whether they are
+    good measures.'
+- id: 7b
+  item_no: 7
+  label: Relevance of outcome metrics to the deployed task and their agreement with human judgement
+  section: methods
+  element: metric_relevance_human_correlation
+  role: null
+  designs:
+  - E
+  - H
+  tasks: all
+  paired_with: []
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: false
+  objective_prefilter: false
+  elements_source: checklist_only
+  tripod_ai_analogue: []
+  intent: The study explains why its chosen metrics say something about how the LLM would serve
+    its intended task once deployed, and, where outputs are scored by automated text metrics,
+    reports how well those metrics track human judgement of the text for that use.
+  required_elements:
+  - id: 7b.e1
+    kind: core
+    text: The manuscript explains how the chosen outcome metrics relate to the downstream task
+      or intended use at deployment (why a high score would mean the LLM is useful or safe for
+      that task), beyond simply naming the metrics.
+  - id: 7b.e2
+    kind: conditional
+    trigger: Free-text outputs are scored, wholly or partly, by an automated metric (lexical overlap,
+      embedding similarity, or an LLM acting as grader) rather than solely by human evaluation.
+    text: The agreement or correlation between the automated metric and human evaluation of the
+      same kind of text for the intended use is reported, either computed in this study or cited
+      from prior work.
+  signal_terms:
+  - clinically meaningful
+  - relevant to clinical practice
+  - downstream task
+  - correlation with human judgement
+  - correlated with physician ratings
+  - agreement between automated and human
+  - proxy for
+  - LLM-as-a-judge validated
+  assessor_notes: 'e1 is core; e2 applies only when an automated metric scores free text. reported:
+    a rationale linking the metrics to the deployed task is given, and, where triggered, the metric-human
+    correlation is reported. partial: one of the two when both apply; the usual case is a stated
+    rationale but no evidence that ROUGE or an LLM grader agrees with clinician judgement. not_reported:
+    metrics are listed with no account of their relevance to the intended use. Where e2 does not
+    trigger (classification metrics only, or human rating only) the leaf carries a single element
+    and is BINARY: partial is unreachable and must not be returned. A citation to published validation
+    of the metric against human ratings satisfies e2. A generic sentence that a metric is "widely
+    used" is not a relevance rationale for e1. This leaf scores the reasoning offered, not whether
+    the metric is in fact valid.'
+- id: 7c
+  item_no: 7
+  label: Outcome definition, how LLM outputs were obtained, inference date for closed models,
+    and metrics
+  section: methods
+  element: outcome_prediction_metric_definition
+  role: null
+  designs:
+  - E
+  - H
+  tasks: all
+  paired_with: []
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: false
+  objective_prefilter: false
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - 8a
+  - 12g
+  intent: An evaluation study states what outcome the LLM is being scored on, how the LLM's outputs
+    were actually produced (the access route a reader would need to reproduce them), when queries
+    were run for any closed-source model, and which evaluation metrics were applied.
+  required_elements:
+  - id: 7c.e1
+    kind: core
+    text: The outcome or target the LLM's outputs are evaluated against is defined explicitly,
+      including what counts as a correct or acceptable output.
+  - id: 7c.e2
+    kind: core
+    text: The manuscript states how the LLM's predictions or outputs were generated for the evaluation,
+      for example through a named API, a web chat interface, locally run model weights with code,
+      or a saved model object.
+  - id: 7c.e3
+    kind: conditional
+    trigger: At least one evaluated LLM is closed-source (proprietary weights reached only through
+      a vendor API or interface, for example GPT-4, Claude, Gemini).
+    text: The date or date range on which the closed-source LLM was queried to produce the evaluated
+      outputs is stated.
+  - id: 7c.e4
+    kind: core
+    text: The evaluation metrics used to score the LLM's outputs are named.
+  signal_terms:
+  - defined as
+  - reference standard
+  - via the API
+  - accessed through
+  - queried between
+  - accessed on
+  - ChatGPT interface
+  - Hugging Face
+  - evaluation metrics
+  - accuracy
+  assessor_notes: 'Three core elements plus e3, which applies only when a closed-source LLM was
+    evaluated. reported: outcome defined, output-generation route stated, metrics named, and the
+    inference date given where owed. partial: any proper subset; the commonest near-miss is a
+    GPT-4 evaluation via the API with no date of querying (e3 missing). not_reported: none of
+    the elements. The date of inference is the authors'' own fact and is NOT covered by the existing-LLM
+    rule: a dated model snapshot name (for example gpt-4-0613) or the model''s training cutoff
+    is a version fact (item 6a), not a date of inference; a month and year of querying suffices.
+    For e2, naming the model alone does not state how outputs were obtained, and a bare citation
+    to the developer paper does not either; governed by the external_resource_policy, a resolvable
+    link to the code or endpoint counts. e4 overlaps 7a; the same sentence may satisfy both leaves,
+    score each independently.'
+- id: 7d
+  item_no: 7
+  label: Assessor qualifications, instructions, demographics and agreement for subjective output
+    assessment
+  section: methods
+  element: subjective_assessment_assessors
+  role: method
+  designs:
+  - M
+  - D
+  - E
+  - H
+  tasks: all
+  paired_with:
+  - '17'
+  applicability: conditional
+  applicability_rule: 'not_applicable when judging the LLM''s outputs required no subjective human
+    interpretation: outputs were scored only by exact match against an answer key, by automated
+    metrics, or by an LLM grader with no human rating. It APPLIES whenever people (clinicians,
+    experts, patients, laypeople) rated, graded, ranked or adjudicated LLM outputs using judgement,
+    including blinded preference comparisons and Likert ratings of quality or safety. Creating
+    the reference labels themselves is annotation and is scored under 8a-8c; a study that both
+    annotates references and has humans rate outputs is scored on both.'
+  abstract_supportable: false
+  objective_prefilter: false
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - 8b
+  - 9c
+  intent: Where humans judged the LLM's outputs, the study says who they were (qualifications
+    and relevant demographics), what instructions they were given, and how far they agreed with
+    one another.
+  required_elements:
+  - id: 7d.e1
+    kind: core
+    text: The qualifications of the people who assessed the outputs are described (for example
+      specialty, training level, years of experience).
+  - id: 7d.e2
+    kind: core
+    text: The instructions given to the assessors are described or provided, such as the rating
+      rubric, scale definitions, or assessment guidance.
+  - id: 7d.e3
+    kind: core
+    text: Demographic information on the assessors is reported (for example gender, age, region
+      or country of practice).
+  - id: 7d.e4
+    kind: core
+    text: Agreement between assessors is reported, as a statistic (for example Cohen's or Fleiss'
+      kappa, ICC, percent agreement) or as an explicit statement of the single-rater design that
+      made agreement inestimable.
+  signal_terms:
+  - board-certified
+  - years of experience
+  - rated by
+  - evaluated by physicians
+  - rubric
+  - Likert
+  - blinded to
+  - inter-rater agreement
+  - kappa
+  - intraclass correlation
+  assessor_notes: 'Four core elements once the leaf applies. reported: qualifications, instructions,
+    demographics and inter-assessor agreement are all given. partial: any proper subset; the dominant
+    pattern (as for TRIPOD+AI 8b) is qualifications and a rubric with nothing on assessor demographics,
+    which is partial, not reported. not_reported: humans judged the outputs and none of the four
+    is described. A rubric supplied in an ingested supplement counts for e2; a resolvable link
+    to it counts under the external_resource_policy. Number of assessors alone is not a qualification.
+    For e4, a reported agreement statistic is the expected form; where each output was rated by
+    a single assessor, an explicit statement of that design satisfies e4, but silence on agreement
+    does not. Judge only whether these are reported, not whether the panel was adequate. An LLM
+    used as grader is not an assessor for this leaf; its identity belongs to 6a/7c.'
+- id: 7e
+  item_no: 7
+  label: How LLM performance was compared with other LLMs, humans, or benchmarks
+  section: methods
+  element: performance_comparison
+  role: null
+  designs:
+  - M
+  - D
+  - E
+  - H
+  tasks: all
+  paired_with: []
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: false
+  objective_prefilter: false
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - 12e
+  intent: The study names what the LLM's performance was set against (other LLMs, human clinicians,
+    prior benchmark results or standards) and explains how that comparison was carried out.
+  required_elements:
+  - id: 7e.e1
+    kind: core
+    text: 'The comparators are identified: which other LLMs, which human group, or which benchmark,
+      published result or standard the LLM''s performance was compared with; or the manuscript
+      states explicitly that no comparison was made.'
+  - id: 7e.e2
+    kind: core
+    text: How the comparison was carried out is described, for example comparators run on the
+      same inputs under the same conditions, the statistical test or criterion used to decide
+      which performed better, or how published benchmark figures were matched; an explicit statement
+      that no comparison was made satisfies this element as well.
+  signal_terms:
+  - compared with
+  - baseline
+  - versus
+  - outperformed
+  - human performance
+  - physicians answered the same
+  - benchmark
+  - McNemar
+  - state-of-the-art
+  assessor_notes: 'Two core elements. reported: comparators named and the comparison method described,
+    or an explicit statement that performance was not compared with anything (which satisfies
+    both, mirroring the TRIPOD+AI convention that an explicit "not done" is reporting). partial:
+    comparators named with no account of how the comparison was made, for example "GPT-4 outperformed
+    GPT-3.5" with no indication that both were run on the same set or how the difference was judged.
+    not_reported: no comparator mentioned and no statement that none was used. Comparisons with
+    human performance count as comparators even when humans answered only a subset; say so in
+    e2 if the manuscript does. A results-only comparison with no methods description earns e1
+    at most.'
+- id: 8a
+  item_no: 8
+  label: Annotation procedure and annotation guidelines with examples
+  section: methods
+  element: annotation_process
+  role: null
+  designs:
+  - M
+  - D
+  - E
+  - H
+  tasks: all
+  paired_with: []
+  applicability: conditional
+  applicability_rule: 'not_applicable when no text was labelled for this study: no reference labels,
+    gold answers, entity spans, categories or reference summaries were created by people or models
+    as part of the work, because the study used only an existing published dataset with its labels
+    as distributed (for example a public QA benchmark with its answer key) or outcomes taken directly
+    from structured records. It APPLIES whenever the authors (or people or models they directed)
+    labelled text used for training, tuning or evaluation, including relabelling or extending
+    a public dataset. Human rating of LLM outputs is scored under 7d, not here.'
+  abstract_supportable: false
+  objective_prefilter: false
+  elements_source: checklist_only
+  tripod_ai_analogue: []
+  intent: Where text was labelled, the study explains how labelling was done and makes the annotation
+    guidelines available, with worked examples, so another team could label the same text the
+    same way.
+  required_elements:
+  - id: 8a.e1
+    kind: core
+    text: 'The labelling procedure is described: what units of text were labelled, the label set
+      or schema, and the steps followed (for example independent labelling then adjudication).'
+  - id: 8a.e2
+    kind: core
+    text: The annotation guidelines themselves are provided, in the text, a supplement, or a resolvable
+      external location.
+  - id: 8a.e3
+    kind: core
+    text: The guidelines are accompanied by examples of labelled text illustrating how the labels
+      were applied.
+  signal_terms:
+  - annotated
+  - annotation guidelines
+  - labelled
+  - labeling schema
+  - codebook
+  - gold standard labels
+  - manually reviewed
+  - chart review
+  - adjudicated
+  - examples
+  assessor_notes: 'Three core elements. reported: procedure described, guidelines provided, and
+    examples given. partial: any proper subset; the usual near-miss is a described procedure ("two
+    physicians labelled each note as positive or negative") with no guidelines supplied. not_reported:
+    labelling clearly occurred and nothing about how is described. Governed by the external_resource_policy:
+    a specific, resolvable link to the guidelines satisfies e2 but the server cannot see inside
+    it, so credit e3 from a linked document only where the manuscript states that the guidelines
+    contain examples. A label definition in one sentence is part of e1, not a set of guidelines
+    for e2. Examples shown in a figure or supplementary table count for e3.'
+- id: 8b
+  item_no: 8
+  label: Number of annotators, share of multiply-annotated data, and inter-annotator agreement
+  section: methods
+  element: annotator_count_agreement
+  role: null
+  designs:
+  - M
+  - D
+  - E
+  - H
+  tasks: all
+  paired_with: []
+  applicability: conditional
+  applicability_rule: 'not_applicable when no text was labelled for this study (same condition
+    as 8a: only existing labels used as distributed, or outcomes taken directly from structured
+    records). It APPLIES whenever the authors or people or models they directed labelled text
+    used for training, tuning or evaluation.'
+  abstract_supportable: false
+  objective_prefilter: false
+  elements_source: checklist_only
+  tripod_ai_analogue: []
+  intent: Where text was labelled, the study says how many annotators were involved, how much
+    of each dataset received more than one annotation, and how well annotators agreed.
+  required_elements:
+  - id: 8b.e1
+    kind: core
+    text: The number of annotators who labelled the data is stated.
+  - id: 8b.e2
+    kind: core
+    text: The proportion (or count) of items in each labelled dataset annotated by more than one
+      annotator is stated, including an explicit statement that all, or none, were.
+  - id: 8b.e3
+    kind: core
+    text: Inter-annotator agreement is reported as a statistic (for example Cohen's or Fleiss'
+      kappa, percent agreement, F1 between annotators), or the manuscript states explicitly that
+      no item was double-annotated so agreement could not be estimated.
+  signal_terms:
+  - annotators
+  - two annotators
+  - double-annotated
+  - independently labelled
+  - subset was annotated by
+  - inter-annotator agreement
+  - Cohen's kappa
+  - Fleiss' kappa
+  - disagreements were resolved
+  assessor_notes: 'Three core elements. reported: annotator count, multiply-annotated share for
+    each labelled dataset, and agreement all given. partial: any proper subset; most often a count
+    and a kappa with no statement of what fraction of the data was double-annotated, or "disagreements
+    were resolved by a third reviewer" with no agreement statistic. not_reported: labelling occurred
+    and none of the three is stated. "Each note was reviewed by two annotators" satisfies e1 and
+    e2 (proportion = all) together. Where several labelled datasets exist, e2 needs the proportion
+    for each; one figure for the pooled data is acceptable only when the manuscript makes clear
+    it applies to all. A single-annotator design stated explicitly satisfies e2 (none double-annotated)
+    and e3. When a model did the labelling, agreement between model labels and human labels on
+    a checked subset counts for e3.'
+- id: 8c
+  item_no: 8
+  label: Background and experience of annotators, or characteristics of labelling models
+  section: methods
+  element: annotator_characteristics
+  role: null
+  designs:
+  - M
+  - D
+  - E
+  - H
+  tasks: all
+  paired_with: []
+  applicability: conditional
+  applicability_rule: not_applicable when no text was labelled for this study (same condition
+    as 8a). It APPLIES whenever the authors or people or models they directed labelled text used
+    for training, tuning or evaluation.
+  abstract_supportable: false
+  objective_prefilter: false
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - 8b
+  intent: Where text was labelled, the study says who the human annotators were in terms of background
+    and experience, and, where a model helped label, which model and how it was configured.
+  required_elements:
+  - id: 8c.e1
+    kind: conditional
+    trigger: People took part in labelling the text.
+    text: The background (profession or discipline) and experience (training level, years in practice,
+      or prior annotation experience) of the human annotators are described.
+  - id: 8c.e2
+    kind: conditional
+    trigger: A model (an LLM or another NLP system) produced or pre-populated any of the labels.
+    text: The characteristics of the labelling model are given, at least its identity and version
+      and how it was used to produce labels.
+  signal_terms:
+  - annotators were
+  - board-certified
+  - medical students
+  - nurses
+  - years of experience
+  - domain experts
+  - pre-annotated by
+  - labels generated by GPT-4
+  - weak labels
+  assessor_notes: 'Both elements are conditional and at least one triggers whenever the leaf applies.
+    When only one triggers (all-human or all-model labelling) the leaf carries a single element
+    and is BINARY: partial is unreachable and must not be returned. When both trigger (human-in-the-loop
+    correction of model labels), reported needs both, partial one. e1 needs both background and
+    an indication of experience: "two physicians" gives background only and does not satisfy it;
+    "two board-certified emergency physicians" or "fourth-year medical students" does. Unlike
+    TRIPOD+AI 8b, demographics are not required here. For e2, the existing-LLM rule covers development
+    facts about the labelling model, so a citation to its developer documentation suffices for
+    those, but the authors must still say which model and how they used it.'
+- id: 9a
+  item_no: 9
+  label: Process used to design, curate and select prompts
+  section: methods
+  element: prompt_development_process
+  role: null
+  designs:
+  - M
+  - D
+  - E
+  - H
+  tasks: all
+  paired_with: []
+  applicability: conditional
+  applicability_rule: 'not_applicable only when the study obtained no outputs by prompting an
+    LLM: for example the LLM was used solely as an encoder whose embeddings or classification
+    head were trained and read out with no natural-language prompt, or the study reports pretraining
+    alone with no prompted inference. It APPLIES whenever any natural-language instruction or
+    input template was given to an LLM to elicit outputs, including zero-shot use of a chat interface
+    with questions typed verbatim.'
+  abstract_supportable: false
+  objective_prefilter: false
+  elements_source: checklist_only
+  tripod_ai_analogue: []
+  intent: 'The study explains how its prompts came to be: how they were constructed and by whom,
+    and how candidate prompts were refined and the final prompt or prompts chosen.'
+  required_elements:
+  - id: 9a.e1
+    kind: core
+    text: 'How the prompts were designed is described: the prompting strategy (for example zero-shot,
+      few-shot, chain-of-thought, role or system prompt, template) and who or what produced them
+      (domain experts, the authors, a prior study, automated prompt generation).'
+  - id: 9a.e2
+    kind: core
+    text: How prompts were refined and the final prompt or prompts selected is described, for
+      example iterative testing against stated criteria or comparison of variants, or an explicit
+      statement that a single prompt was written in advance and used without iteration.
+  signal_terms:
+  - prompt engineering
+  - prompt design
+  - iteratively refined
+  - few-shot
+  - zero-shot
+  - chain-of-thought
+  - system prompt
+  - prompt template
+  - selected the best-performing prompt
+  - prompt variants
+  assessor_notes: 'Two core elements once the leaf applies; almost every LLM study applies, because
+    typing a question into a chat model is prompting. reported: both the construction of the prompts
+    and the refinement and selection process are described. partial: one of them; typically the
+    strategy is named ("we used a few-shot prompt, shown in Box 1") with no account of how it
+    was arrived at. not_reported: prompting occurred and the process is not described at all.
+    A verbatim prompt shows the product, not the process: it supports e1 only to the extent the
+    strategy is evident or named, and never e2 alone. An explicit statement that prompts were
+    not iterated or tuned satisfies e2. Inference settings and output-consistency testing belong
+    to 6c, and the data used during prompt development to 9b; score each leaf independently.'
+- id: 9b
+  item_no: 9
+  label: Data used to develop the prompts
+  section: methods
+  element: prompt_development_data
+  role: null
+  designs:
+  - M
+  - D
+  - E
+  - H
+  tasks: all
+  paired_with: []
+  applicability: conditional
+  applicability_rule: not_applicable only when the study obtained no outputs by prompting an LLM
+    (same condition as 9a). It APPLIES whenever any natural-language instruction or input template
+    was given to an LLM to elicit outputs.
+  abstract_supportable: false
+  objective_prefilter: false
+  elements_source: checklist_only
+  tripod_ai_analogue: []
+  intent: The study says which data were used while developing its prompts (including the source
+    of any in-context examples), or states that prompts were written without testing on any data.
+  required_elements:
+  - id: 9b.e1
+    kind: core
+    text: The data used to develop or refine the prompts, including any few-shot examples, are
+      identified (for example a held-out development subset, separate pilot cases, synthetic examples,
+      a public dataset), or the manuscript states explicitly that no data were used in writing
+      the prompts.
+  signal_terms:
+  - development set
+  - pilot set
+  - held-out
+  - prompt development
+  - few-shot examples were drawn from
+  - separate from the test set
+  - synthetic examples
+  - not used for evaluation
+  assessor_notes: 'This leaf carries a single required element, so it is BINARY: partial is unreachable
+    and must not be returned. reported: the data on which prompts were developed or the in-context
+    examples were drawn are identified, or an explicit statement that prompts were fixed before
+    seeing any data. not_reported: prompts were iterated or few-shot examples used with no indication
+    of where the data came from. Whether that data overlapped the evaluation set is not separately
+    required, though a statement that prompts were tuned on the test set identifies the data and
+    so reports the element. Saying only that "prompts were refined iteratively" describes process
+    (9a), not data.'
+- id: '10'
+  item_no: 10
+  label: Preprocessing of source text before summarization
+  section: methods
+  element: summarization_preprocessing
+  role: null
+  designs:
+  - M
+  - D
+  - E
+  - H
+  tasks:
+  - SS
+  paired_with: []
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: false
+  objective_prefilter: false
+  elements_source: checklist_only
+  tripod_ai_analogue: []
+  intent: For summarization or simplification tasks, the study describes what was done to the
+    source text before it was handed to the LLM, so a reader knows exactly what the model was
+    asked to summarise.
+  required_elements:
+  - id: 10.e1
+    kind: core
+    text: The processing applied to the source text before summarization is described (for example
+      de-identification, selection of note types or sections, concatenation of documents, truncation
+      or chunking to fit the context window, removal of formatting), or the manuscript states
+      explicitly that the source text was input unmodified.
+  signal_terms:
+  - de-identified
+  - truncated
+  - chunked
+  - context window
+  - concatenated
+  - sections were extracted
+  - preprocessed
+  - input text
+  - token limit
+  assessor_notes: 'This leaf carries a single required element, so it is BINARY: partial is unreachable
+    and must not be returned. Score only for studies with a summarization or simplification task
+    (SS tag). reported: the steps applied to the text fed to the summarizer are described, or
+    unmodified input is stated explicitly. not_reported: nothing is said about the form of the
+    input text. General data-cleaning statements under 5d count when they plainly cover the text
+    that was summarised; a description of reference-summary creation does not.'
+- id: '11'
+  item_no: 11
+  label: Instructions, data, interface and evaluator population for instruction tuning or alignment
+  section: methods
+  element: alignment_evaluation_setup
+  role: null
+  designs:
+  - M
+  - D
+  tasks: all
+  paired_with: []
+  applicability: conditional
+  applicability_rule: not_applicable when the authors performed no instruction tuning or preference
+    alignment (for example RLHF, DPO, reward modelling, supervised instruction fine-tuning) as
+    part of this study. Instruction tuning or alignment inherited from the developer of an off-the-shelf
+    chat model the authors only used does not make this leaf apply; that development detail is
+    scored under 6b, where the existing-LLM rule governs.
+  abstract_supportable: false
+  objective_prefilter: false
+  elements_source: checklist_only
+  tripod_ai_analogue: []
+  intent: Where the study instruction-tuned or aligned an LLM, it reports the instructions used,
+    the data, the interface through which evaluation or feedback was collected, and who the people
+    providing that evaluation were.
+  required_elements:
+  - id: 11.e1
+    kind: core
+    text: 'The instructions used are described: the instruction prompts used for tuning and the
+      guidance given to those evaluating or ranking outputs.'
+  - id: 11.e2
+    kind: core
+    text: The data used for instruction tuning or alignment are identified, such as the instruction-response
+      pairs or the preference comparisons and their source.
+  - id: 11.e3
+    kind: core
+    text: The interface or platform through which evaluations or preference judgements were collected
+      is described.
+  - id: 11.e4
+    kind: core
+    text: The characteristics of the population that carried out the evaluation are described,
+      for example their number, profession or expertise, and relevant demographics.
+  signal_terms:
+  - instruction tuning
+  - instruction-following dataset
+  - RLHF
+  - direct preference optimization
+  - reward model
+  - preference data
+  - annotation interface
+  - raters
+  - human feedback
+  assessor_notes: 'Four core elements once the leaf applies. reported: instructions, data, interface
+    and evaluator characteristics are all given. partial: any proper subset; typically the instruction
+    dataset is named (e2) with nothing on who judged outputs or through what interface. not_reported:
+    tuning or alignment was performed and none is described. Where the alignment reused a published
+    instruction or preference dataset, a citation to that dataset''s documentation satisfies e1,
+    e3 and e4 for the human feedback it contains, by the same logic as the existing-LLM rule;
+    feedback the authors collected themselves must be described in the manuscript or an ingested
+    supplement. Where preferences or instructions were generated by a model rather than people,
+    naming that model and how it was prompted satisfies e1 and e4, and e3 is satisfied by describing
+    the generation pipeline.'
+- id: '12'
+  item_no: 12
+  label: Compute, or proxies, needed to carry out the methods
+  section: methods
+  element: compute
+  role: null
+  designs:
+  - M
+  - D
+  - E
+  tasks: all
+  paired_with: []
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: false
+  objective_prefilter: false
+  elements_source: checklist_only
+  tripod_ai_analogue: []
+  intent: The study quantifies the computational resources its methods consumed, for any model
+    training or tuning the authors did and for running inference, using direct measures or proxies
+    such as hardware and time, cost, or FLOPs.
+  required_elements:
+  - id: 12.e1
+    kind: conditional
+    trigger: The authors trained, fine-tuned, or aligned a model as part of this study.
+    text: 'The compute used for that training or tuning is reported, directly or by proxy: the
+      type and number of processors with run time, the cost on stated hardware or service, or
+      FLOPs.'
+  - id: 12.e2
+    kind: core
+    text: 'The compute used to run inference is reported, directly or by proxy: hardware and time,
+      inference time per item or overall, API or cloud cost, or token counts with the service
+      used.'
+  signal_terms:
+  - GPU
+  - A100
+  - H100
+  - GPU hours
+  - training time
+  - inference time
+  - FLOPs
+  - API cost
+  - tokens
+  - compute
+  assessor_notes: 'e2 is core; e1 applies only when the authors trained or tuned a model. reported:
+    every applicable element is given. partial: one of two when both apply, the common case being
+    fine-tuning hardware stated with nothing on inference cost or time. not_reported: no compute
+    information at all. For evaluation-only studies e1 drops out and the leaf is BINARY on e2:
+    partial is unreachable and must not be returned. Hardware named without any time, cost or
+    count ("experiments ran on an NVIDIA A100") is a proxy only when the number of devices and
+    duration are also given; the bare GPU model does not satisfy an element. Inference compute
+    is always the authors'' own and is never satisfied by a citation. Pretraining compute of an
+    existing LLM the authors did not train is not required by this leaf; if the authors address
+    it, a citation to the developer''s disclosure or a statement that it is unavailable suffices
+    under the existing-LLM rule, but it never substitutes for the authors'' own fine-tuning or
+    inference compute.'
+- id: '13'
+  item_no: 13
+  label: Ethics approval and informed consent or its waiver
+  section: methods
+  element: ethics
+  role: null
+  designs:
+  - M
+  - D
+  - E
+  - H
+  tasks: all
+  paired_with: []
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: false
+  objective_prefilter: true
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - '17'
+  intent: The manuscript names the body that approved the study - or states, with reasons, that
+    no such approval was sought or needed - and says how participants consented or why consent
+    was waived or not required.
+  required_elements:
+  - id: 13.e1
+    kind: core
+    text: The institutional review board or ethics committee that approved the study is identified
+      by name. A clear statement that the study had no such approval, giving the reason (for example,
+      that it used only public, de-identified or non-human material), satisfies this element equally.
+  - id: 13.e2
+    kind: core
+    text: The manuscript states how informed consent was obtained from participants, or that the
+      ethics committee waived the requirement for it.
+  signal_terms:
+  - institutional review board
+  - IRB
+  - ethics committee
+  - exempt
+  - approval number
+  - informed consent
+  - waiver of consent
+  - de-identified
+  - Helsinki
+  assessor_notes: 'Adapted from TRIPOD+AI 17. The item is satisfied only when both elements are
+    met; neither element is conditional, so not_applicable is never returned for this leaf. reported:
+    the approving body is named and the consent arrangement or its waiver is stated. partial:
+    exactly one of the two is present - typically "approved by our institutional review board"
+    with the committee left unnamed, or a named approval or exemption with consent never mentioned.
+    not_reported: neither element is present. A stated absence of ethics review accompanied by
+    the reason scores e1 as met, so a benchmark-only study that explains why no board review was
+    required can satisfy e1. For e2, an explicit statement that consent was waived, or that it
+    did not arise because no human participants or identifiable patient data were involved, counts
+    as met; silence on consent does not. Secondary use of a credentialed dataset (for example
+    MIMIC) meets e1 when the manuscript names the board(s) whose approval covers the present use,
+    or states why no further approval was needed - a bare dataset citation does not. Where clinicians
+    or other people served as raters or evaluators, the approval and consent statements may cover
+    them; do not demand a separate statement for them unless the manuscript treats them as study
+    participants. Judge only whether the statements are present, not whether the ethics arrangement
+    was adequate.'
+- id: 14a
+  item_no: 14
+  label: Funding source and the role of the funders
+  section: open_science
+  element: funding
+  role: null
+  designs:
+  - M
+  - D
+  - E
+  - H
+  tasks: all
+  paired_with: []
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: false
+  objective_prefilter: true
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - 18a
+  intent: The manuscript says who paid for this study, or that nobody did, and what part any funder
+    took in it.
+  required_elements:
+  - id: 14a.e1
+    kind: core
+    text: The source of funding for the present study is given. A statement that the study received
+      no funding satisfies this element equally.
+  - id: 14a.e2
+    kind: conditional
+    trigger: The study received funding, including in-kind support such as donated compute or
+      API credits that the manuscript presents as support for the study.
+    text: What the funder did in the study is described, an explicit statement that the funder
+      took no part in design, conduct, analysis or reporting counting as a description.
+  signal_terms:
+  - funded by
+  - grant
+  - supported by
+  - no funding
+  - the funder had no role
+  - API credits
+  - compute credits
+  assessor_notes: 'Adapted from TRIPOD+AI 18a. The item is satisfied when every element in the
+    set is met. reported: the funding source is named and the funder''s part in the study is described,
+    an explicit "the funders had no role" counting as a description; or the study states that
+    it was unfunded, in which case e2 does not trigger and e1 alone decides the leaf. partial:
+    much the commonest outcome - a funder or grant number named with nothing said about what the
+    funder did. not_reported: no funding statement anywhere in the manuscript. Source and role
+    are kept as separate elements deliberately: bundled, a paper that names its funders but omits
+    their role would fall to not_reported, which under-credits it. Where an LLM developer or vendor
+    supplied model access, credits or staff time, that support is funding for this leaf if the
+    manuscript presents it as support; an author affiliation with a vendor belongs to 14b, not
+    here.'
+- id: 14b
+  item_no: 14
+  label: Conflicts of interest and financial disclosures for all authors
+  section: open_science
+  element: conflicts
+  role: null
+  designs:
+  - M
+  - D
+  - E
+  - H
+  tasks: all
+  paired_with: []
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: false
+  objective_prefilter: true
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - 18b
+  intent: Conflicts of interest and financial disclosures are declared, and the declaration covers
+    every author.
+  required_elements:
+  - id: 14b.e1
+    kind: core
+    text: Conflicts of interest and financial disclosures are declared for all of the authors,
+      an explicit declaration that there are none counting as a declaration.
+  signal_terms:
+  - conflict of interest
+  - competing interests
+  - declares no
+  - disclosures
+  - consultant for
+  - employee of
+  - equity
+  assessor_notes: 'Adapted from TRIPOD+AI 18b. This leaf carries a single required element, so
+    it is BINARY: partial is unreachable and must not be returned. The element is core and never
+    not_applicable. reported: a disclosure statement that covers all authors, including an explicit
+    declaration that there are none. not_reported: no disclosure statement, or one that covers
+    only some authors or leaves it unclear whether it extends to all - the element asks for all
+    authors, so partial coverage does not meet it. Author employment by, or equity in, the developer
+    of an LLM under study is a disclosure that belongs here; whether it is present in the statement
+    is what is judged, not whether it creates bias.'
+- id: 14c
+  item_no: 14
+  label: Where the study protocol can be accessed, or that none was prepared
+  section: open_science
+  element: protocol
+  role: null
+  designs:
+  - H
+  tasks: all
+  paired_with: []
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: false
+  objective_prefilter: true
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - 18c
+  intent: 'The report settles the protocol question in one place: it either tells the reader where
+    the study protocol can be obtained, or says outright that no protocol was prepared.'
+  required_elements:
+  - id: 14c.e1
+    kind: core
+    text: The manuscript reports whether a study protocol exists and, if it does, where to obtain
+      it - by citing its publication, pointing to a supplementary file, or naming a public repository
+      with a resolvable link. A plain statement that no protocol was prepared, or that none was
+      made public, satisfies this element equally.
+  signal_terms:
+  - protocol
+  - prespecified
+  - published protocol
+  - no protocol
+  - study plan
+  - statistical analysis plan
+  - Open Science Framework
+  assessor_notes: 'Adapted from TRIPOD+AI 18c. This leaf carries a single required element, so
+    it is BINARY: partial is unreachable and must not be returned. Score reported when the manuscript
+    points to where the protocol lives or states that there was none; an explicit declaration
+    of no protocol counts as met. Score not_reported when the protocol is never mentioned, which
+    is the common case; silence is not_reported, never not_applicable. Under the external_resource_policy
+    the protocol itself is never fetched, but the pointer must be specific and resolvable: a URL,
+    a DOI, a repository name with stated retrieval conditions, or full publication details. A
+    bare offer such as "available from the authors on reasonable request" is not a resolvable
+    pointer and does not meet the element. A trial registration number on its own is registration
+    (14d), not protocol access, unless the manuscript says the protocol is lodged at that record.
+    Applies to design H (LLM evaluation in healthcare settings) only.'
+- id: 14d
+  item_no: 14
+  label: 'Study registration: register name and number, or a statement of non-registration'
+  section: open_science
+  element: registration
+  role: null
+  designs:
+  - H
+  tasks: all
+  paired_with: []
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: false
+  objective_prefilter: true
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - 18d
+  intent: The report gives the study's registration details, naming both the register and the
+    identifier it issued, or states plainly that the study was not registered.
+  required_elements:
+  - id: 14d.e1
+    kind: core
+    text: The manuscript gives the name of the register together with the study's registration
+      identifier. A clear statement that the study was not registered satisfies this element equally.
+  signal_terms:
+  - registered
+  - registration number
+  - NCT
+  - ClinicalTrials.gov
+  - ISRCTN
+  - PROSPERO
+  - not registered
+  - OSF registration
+  assessor_notes: 'Adapted from TRIPOD+AI 18d. This leaf carries a single required element, so
+    it is BINARY: partial is unreachable and must not be returned. Score reported when both the
+    register and the identifier are given, or when non-registration is stated explicitly. Score
+    not_reported when registration is never addressed, and also when the study merely claims to
+    be registered without naming the register or giving the number, since the single element is
+    then unmet and there is no partial band. Judge this leaf on its own terms and not through
+    14c: saying where a protocol sits is not registering the study. Under the external_resource_policy
+    the registration record is never fetched, but the pointer must be specific and resolvable,
+    such as a trial identifier, a registry URL or a DOI; a promise that details are available
+    from the authors does not satisfy the element. A model-hub or code-repository entry is not
+    a study registration. Applies to design H only.'
+- id: 14e
+  item_no: 14
+  label: Availability of the study data
+  section: open_science
+  element: data_sharing
+  role: null
+  designs:
+  - M
+  - D
+  - E
+  - H
+  tasks: all
+  paired_with: []
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: false
+  objective_prefilter: true
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - 18e
+  intent: The report explains whether the study data can be obtained and from where, and when
+    the data cannot be released it says why not.
+  required_elements:
+  - id: 14e.e1
+    kind: core
+    text: The manuscript sets out the availability of the study data - where the data are held
+      and how a reader would reach them. Where the manuscript says the data cannot be shared,
+      it gives the reason for that restriction.
+  signal_terms:
+  - data availability
+  - publicly available
+  - repository
+  - PhysioNet
+  - Hugging Face
+  - credentialed access
+  - upon reasonable request
+  - cannot be shared
+  assessor_notes: 'Adapted from TRIPOD+AI 18e. This leaf carries a single required element, so
+    it is BINARY: partial is unreachable and must not be returned. Score reported when the manuscript
+    names where the data sit and how to obtain them, or states that the data cannot be shared
+    and explains why. Score not_reported when there is no data availability statement, and equally
+    when a non-sharing statement gives no reason. Under the external_resource_policy the data
+    are never fetched, but the pointer must be specific and resolvable: a URL, a DOI, an accession
+    number, or a named repository or custodian with the conditions for retrieval stated (for example
+    credentialed access through PhysioNet under a data use agreement). Availability "from the
+    authors on reasonable request", with nothing said about what makes a request reasonable, is
+    not a resolvable pointer and does not meet the element. A study built on a public benchmark
+    meets the element when it identifies that benchmark with a resolvable pointer; where the study
+    also created data (model outputs, annotations, human ratings, derived question sets), the
+    statement must cover those too, or say why they are withheld - a statement that covers only
+    the borrowed benchmark while the study''s own data go unmentioned does not meet the element.
+    Prompts and code belong to 14f.'
+- id: 14f
+  item_no: 14
+  label: Availability of the code to reproduce the results
+  section: open_science
+  element: code_sharing
+  role: null
+  designs:
+  - M
+  - D
+  - E
+  - H
+  tasks: all
+  paired_with: []
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: false
+  objective_prefilter: true
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - 18f
+  intent: The report explains whether the code needed to reproduce the study results can be obtained
+    and where it is kept.
+  required_elements:
+  - id: 14f.e1
+    kind: core
+    text: The manuscript sets out the availability of the code used to produce the study results,
+      including where it can be found - a named code repository, a DOI or a link.
+  signal_terms:
+  - code availability
+  - GitHub
+  - repository
+  - Zenodo
+  - Hugging Face
+  - scripts
+  - prompts and code
+  - available from the authors
+  assessor_notes: 'Adapted from TRIPOD+AI 18f. This leaf carries a single required element, so
+    it is BINARY: partial is unreachable and must not be returned. Score reported when the manuscript
+    says where the code that reproduces the results can be obtained. Score not_reported when code
+    availability is never addressed, and also when only the software, libraries or LLM API used
+    are listed with no indication of where any code resides, since locating the code is the substance
+    of the element. As in TRIPOD+AI 18f there is no statement-of-absence route: a flat assertion
+    that code is unavailable, with no location and no retrieval conditions, leaves the element
+    unmet. Under the external_resource_policy the repository is never fetched or verified, but
+    the pointer must be specific and resolvable: a repository URL, a DOI, or a named archive with
+    stated retrieval conditions. "Code available from the corresponding author", unqualified,
+    is not a resolvable pointer and does not satisfy the element. Unlike TRIPOD+AI 18f, this item
+    does not ask for software and package versions, so their absence does not count against the
+    leaf. Released model weights or a model-hub card without the code that produces the reported
+    results do not by themselves meet the element; a repository holding the prompts and evaluation
+    scripts does.'
+- id: '15'
+  item_no: 15
+  label: Patient and public involvement, or a statement of none
+  section: ppi
+  element: ppi
+  role: null
+  designs:
+  - H
+  tasks: all
+  paired_with: []
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: false
+  objective_prefilter: true
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - '19'
+  intent: The report describes how patients or members of the public took part in the study, across
+    design, conduct, reporting, interpretation or dissemination, or says plainly that they took
+    no part in it.
+  required_elements:
+  - id: 15.e1
+    kind: core
+    text: The manuscript describes how patients or the public were involved in designing, conducting,
+      reporting, interpreting or disseminating the study, naming what they did and at which stage,
+      for example by reporting against GRIPP2. An explicit statement that patients and the public
+      were not involved satisfies this element equally.
+  signal_terms:
+  - patient and public involvement
+  - PPI
+  - patient partners
+  - patient representatives
+  - GRIPP2
+  - no patient involvement
+  - lay advisory
+  assessor_notes: 'Adapted from TRIPOD+AI 19. This leaf carries a single required element, so
+    it is BINARY: partial is unreachable and must not be returned. Score reported when the manuscript
+    describes what patients or the public actually did and at which stage, or declares that there
+    was no involvement. Score not_reported when the manuscript simply says nothing, which is different
+    from declaring no involvement; silence is not_reported and never not_applicable. An involvement
+    claim with no account of what was done and no stage named also falls to not_reported. Patients
+    or lay people who serve only as study participants, as evaluators rating LLM outputs, or as
+    sources of the messages or records analysed are subjects of the study, not involvement in
+    its design or conduct; that role alone does not meet the element. Where involvement is documented
+    outside the manuscript, for example in a GRIPP2 report held elsewhere, the pointer must be
+    specific and resolvable under the external_resource_policy; an offer of details from the authors
+    on request does not satisfy the element. Applies to design H only.'
+- id: 16a
+  item_no: 16
+  label: Flow of text, EHR or patient data, with outcome or label counts and follow-up
+  section: results
+  element: data_flow
+  role: null
+  designs:
+  - E
+  - H
+  tasks: all
+  paired_with: []
+  applicability: conditional
+  applicability_rule: 'not_applicable when the study uses no patient data: no electronic health
+    records, clinical notes, reports, images-with-reports, patient messages or other text derived
+    from real patients (for example a study that uses only licensing-exam questions, textbook
+    or guideline text, or authored or synthetic vignettes). Any real-patient source, including
+    a public de-identified clinical corpus such as MIMIC, makes the leaf APPLY. A study that does
+    use patient data but never describes its flow is not_reported, not not_applicable.'
+  abstract_supportable: false
+  objective_prefilter: false
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - 20a
+  intent: The study shows how the patient-derived data - documents, questions or patients - travelled
+    from the source pool to the analysed set, states how many units did and did not carry the
+    outcome or label, and, where units were followed over time, summarises how long.
+  required_elements:
+  - id: 16a.e1
+    kind: core
+    text: The passage of the data units (documents, questions or participants) through the study
+      is set out, from the pool they were drawn from through the successive inclusion, exclusion
+      and sampling steps that produced the analysed set. A flow diagram serves this purpose.
+  - id: 16a.e2
+    kind: conditional
+    trigger: The outcome or label for the analysed units is binary, categorical or time-to-event
+      (not a continuous score and not free text with no label).
+    text: The number of analysed units with the outcome or label and the number without it (or
+      the count in each category) are both given.
+  - id: 16a.e3
+    kind: conditional
+    trigger: Units were followed over time, so that the outcome was ascertained during a follow-up
+      period (for example forecasting a later clinical event).
+    text: Follow-up duration is summarised.
+  signal_terms:
+  - flow diagram
+  - were excluded
+  - notes were sampled
+  - final dataset
+  - of these
+  - positive cases
+  - label distribution
+  - median follow-up
+  assessor_notes: 'Adapted from TRIPOD+AI 20a. First apply the applicability_rule. Then the leaf
+    is satisfied when every triggered element is met. The unit may be documents, questions or
+    participants, whichever the study analyses; counts in that unit satisfy the elements. Score
+    e1 and e2 independently: a narrative or diagrammatic account of the flow does NOT on its own
+    discharge e2 - the counts with and without the outcome or label must themselves be stated
+    or recoverable by exact whole-number arithmetic from reported figures (a percentage of a stated
+    denominator, or a total minus a stated count). e2 does not trigger for continuous outcomes
+    or for unlabelled generation tasks; e3 does not trigger when there was no follow-up, which
+    is usual for note-level extraction, summarisation and question answering. reported: the flow
+    is traceable and the triggered counts and follow-up summary are present. partial: a final
+    analysed n with no account of how it was reached, or a flow with the triggered outcome or
+    label counts absent. not_reported: only an analysed n, or nothing, appears. A flow diagram
+    satisfies e1 when its steps are legible in the ingested text; if the figure did not survive
+    ingestion, say so in the rationale rather than penalising the study silently.'
+- id: 16b
+  item_no: 16
+  label: Characteristics of the data overall, by source or setting, and by split
+  section: results
+  element: data_characteristics
+  role: null
+  designs:
+  - E
+  - H
+  tasks: all
+  paired_with: []
+  applicability: conditional
+  applicability_rule: 'not_applicable when the study uses no patient data: no electronic health
+    records, clinical notes, reports, patient messages or other text derived from real patients
+    (for example only exam questions, textbook text, or authored or synthetic vignettes). Any
+    real-patient source, including a public de-identified clinical corpus, makes the leaf APPLY.
+    Silence about the characteristics of patient data that were used is not_reported.'
+  abstract_supportable: false
+  objective_prefilter: false
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - 20b
+  intent: The study describes the patient data it actually analysed - when the data come from,
+    what the patients or documents are like, and how many there are - overall, for each data source
+    or setting, and for each development or evaluation split.
+  required_elements:
+  - id: 16b.e1
+    kind: core
+    text: Key characteristics of the analysed data are given for the dataset as a whole - patient
+      characteristics such as age and sex, or document characteristics such as note type, length
+      or specialty - together with the overall sample size.
+  - id: 16b.e2
+    kind: core
+    text: The key dates of the data are given - the period over which the records, notes or patients
+      were collected or drawn.
+  - id: 16b.e3
+    kind: conditional
+    trigger: The data come from more than one source, institution or setting.
+    text: Key characteristics and sample size are given separately for each data source or setting.
+  - id: 16b.e4
+    kind: conditional
+    trigger: The patient data were divided into development (training, fine-tuning, prompt-development
+      or tuning) and evaluation sets.
+    text: Key characteristics and sample size are given separately for each development and evaluation
+      split.
+  signal_terms:
+  - Table 1
+  - baseline characteristics
+  - patient characteristics
+  - note types
+  - admitted between
+  - by site
+  - training and test sets
+  - median (IQR)
+  assessor_notes: 'Adapted from TRIPOD+AI 20b, which asks for different things (per-predictor
+    summaries, missing data, demographic-group differences); those are NOT carried over because
+    item 16b does not state them. First apply the applicability_rule. The leaf is satisfied when
+    every triggered element is met. e1 needs both some substantive characteristics and the overall
+    n - an n alone does not meet it. e2 is met by a stated collection window (years or dates);
+    naming a dataset release (for example "MIMIC-IV") without the period it covers does not meet
+    it. e3 does not trigger for a single-source study. e4 does not trigger when no patient data
+    were used for development - for example a zero-shot evaluation of an existing LLM on one test
+    set; the development data of an LLM the authors did not build are not a split of this study''s
+    data. reported: all triggered elements met. partial: the usual case is an overall description
+    with no per-source or per-split breakdown, or with no dates. not_reported: no characteristics
+    of the analysed patient data at all.'
+- id: 16c
+  item_no: 16
+  label: Comparison of clinical variable distributions between development and evaluation data
+  section: results
+  element: distribution_comparison
+  role: null
+  designs:
+  - E
+  - H
+  tasks: all
+  paired_with: []
+  applicability: conditional
+  applicability_rule: not_applicable when the LLM evaluation includes no clinical outcome - that
+    is, the evaluated endpoint is not a patient-level clinical outcome or clinical label (for
+    example exam-question accuracy, summary quality, readability or translation fidelity). The
+    leaf APPLIES whenever the evaluation scores the LLM against a clinical outcome or clinical
+    label for real patients (diagnosis, prognosis, clinical event, coded clinical finding). Where
+    it applies, the "if available" qualifier is handled inside the element, not here, so silence
+    is not_reported.
+  abstract_supportable: false
+  objective_prefilter: false
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - 20c
+  intent: An evaluation with a clinical outcome places the distribution of the clinical variables
+    likely to bear on that outcome in the evaluation data beside their distribution in the development
+    data, so a reader can tell whether a performance difference reflects a different population
+    - or says that the development-data distribution is not available.
+  required_elements:
+  - id: 16c.e1
+    kind: core
+    text: The distribution of important clinical variables plausibly associated with the outcome
+      is shown for the evaluation data alongside the same variables in the development data. An
+      explicit statement that the development-data distribution is not available (for example
+      because the LLM's training data are undisclosed) satisfies this element equally.
+  signal_terms:
+  - compared with the development
+  - training cohort
+  - fine-tuning data
+  - distribution shift
+  - case mix
+  - versus development
+  - training data are not publicly available
+  assessor_notes: 'Adapted from TRIPOD+AI 20c, reduced to one element because item 16c asks only
+    for clinical variables associated with the outcome and not separately for demographics or
+    outcome frequencies. This leaf carries a single required element, so it is BINARY: partial
+    is unreachable and must not be returned. First apply the applicability_rule. reported: a table
+    or text that sets evaluation-data values beside development-data values for clinically relevant
+    variables; or an explicit statement that the development-data distribution is unavailable.
+    The EXISTING-LLM RULE bites here: for an LLM the authors did not build, a citation to the
+    developer''s documentation that reports the relevant development-data distribution, or an
+    explicit statement that the developer does not disclose it, meets the element. Where the authors
+    themselves fine-tuned or prompt-developed on patient data, the comparison is between that
+    development set and the evaluation set. not_reported: the evaluation data described on their
+    own with no comparison and no statement of unavailability - silence about availability is
+    not a statement that it is unavailable.'
+- id: 16d
+  item_no: 16
+  label: Number of participants and outcome events in each analysis
+  section: results
+  element: analysis_counts
+  role: null
+  designs:
+  - E
+  - H
+  tasks: all
+  paired_with: []
+  applicability: conditional
+  applicability_rule: 'not_applicable when the study uses no patient data: no electronic health
+    records, clinical notes, reports, patient messages or other text derived from real patients
+    (for example only exam questions, textbook text, or authored or synthetic vignettes). Any
+    real-patient source, including a public de-identified clinical corpus, makes the leaf APPLY.'
+  abstract_supportable: false
+  objective_prefilter: true
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - '21'
+  intent: Every analysis the study performed on patient data - LLM development or fine-tuning,
+    hyperparameter or prompt tuning, evaluation - carries its own denominator and its own event
+    count, stated analysis by analysis.
+  required_elements:
+  - id: 16d.e1
+    kind: core
+    text: The number of participants (or, where the analysed unit is the document or note, the
+      number of those units) entering each analysis the study performed is stated for that analysis.
+  - id: 16d.e2
+    kind: conditional
+    trigger: The outcome or label in at least one analysis is binary, categorical or time-to-event;
+      judged per analysis, so a categorical analysis derived from a continuous or free-text output
+      still triggers it.
+    text: The number of outcome events (or positive labels, or the count in each category) in
+      each such analysis is stated for that analysis.
+  signal_terms:
+  - training set
+  - fine-tuning set
+  - validation set
+  - test set
+  - held-out
+  - of whom
+  - positive cases
+  - per fold
+  assessor_notes: 'Adapted from TRIPOD+AI 21, with its validated recoverable-count rule carried
+    over unchanged. First apply the applicability_rule. The leaf is satisfied when every triggered
+    element is met. A count counts as stated only if it is written out or is recoverable by EXACT
+    whole-number arithmetic from reported figures: a stated total times a stated split ratio,
+    or a percentage of a stated denominator, and only when the result is a whole number. Expected
+    per-partition event counts never count - overall events times a split ratio gives an expectation,
+    not a stated count, even when the split is said to be stratified on the outcome. Apply the
+    same arithmetic to e1 and e2 alike. Count only analyses the study itself performed: a zero-shot
+    evaluation of an existing LLM with a single test set has one analysis, and its n and event
+    count discharge the leaf; the developer''s own training of an existing LLM is not an analysis
+    of this study. e2 does not trigger when every analysis has a continuous or unlabelled outcome.
+    reported: participant (or unit) numbers, and event numbers where triggered, given for every
+    analysis. partial: an overall n and event count with per-analysis numbers missing, or partition
+    sizes given without their event counts - the standard partial. not_reported: a single overall
+    sample size and nothing analysis-specific, or no counts at all. This leaf concerns the numbers
+    actually analysed, not their justification.'
+- id: '17'
+  item_no: 17
+  label: LLM performance against the pre-specified metrics and human evaluation
+  section: results
+  element: performance_results
+  role: result
+  designs:
+  - M
+  - D
+  - E
+  - H
+  tasks: all
+  paired_with:
+  - 7a
+  - 7d
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: false
+  objective_prefilter: false
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - 23a
+  intent: The results report how the LLM performed, giving a result for every metric the methods
+    set out in advance (item 7a and the evaluation metrics of 7c) and for any human evaluation
+    of the outputs described in the methods (item 7d).
+  required_elements:
+  - id: 17.e1
+    kind: core
+    text: The LLM's performance is reported as quantitative results - numerical values for the
+      measures used, not only a narrative judgement.
+  - id: 17.e2
+    kind: conditional
+    trigger: The methods pre-specify automated or reference-standard performance metrics (for
+      example accuracy, F1, exact match, ROUGE, BERTScore, error or hallucination rates).
+    text: A result is reported for every performance metric the methods pre-specified; no metric
+      named in the methods is left without a result.
+  - id: 17.e3
+    kind: conditional
+    trigger: The methods describe human evaluation of LLM outputs (raters, rubric or criteria,
+      as in item 7d).
+    text: The results of the human evaluation are reported for each criterion or rating dimension
+      the methods described.
+  signal_terms:
+  - accuracy
+  - F1
+  - ROUGE
+  - 95% CI
+  - rated as
+  - Likert
+  - hallucination rate
+  - outperformed
+  - compared with clinicians
+  assessor_notes: 'Adapted from TRIPOD+AI 23a, but item 17 does not ask for confidence intervals,
+    calibration or subgroup results, so none of those is required here and their absence does
+    not count against the leaf (a CI is welcome evidence, not a requirement). The item''s "and/or"
+    makes the metric and human-evaluation elements conditional on what the methods planned; e1
+    is the core floor. Read the methods (7a, 7c, 7d) to fix the list of pre-specified metrics
+    and human-evaluation criteria, then check the results against that list: do not credit under
+    e2 or e3 measures the methods never specified, and do not penalise results for a measure that
+    appears only in the results. reported: quantitative results with every pre-specified metric
+    and every planned human-evaluation criterion given a result. partial: some pre-specified metrics
+    or human-evaluation criteria reported and others silently dropped - the usual partial - or
+    a planned human evaluation whose results never appear. not_reported: performance asserted
+    only in words, with no numbers, which leaves all triggered elements unmet. Results may sit
+    in tables, figures or supplements; a figure counts when its values are legible in the ingested
+    text.'
+- id: '18'
+  item_no: 18
+  label: Results of any LLM updating, including the updated LLM and its performance
+  section: results
+  element: llm_updating_results
+  role: null
+  designs:
+  - M
+  - D
+  - E
+  - H
+  tasks: all
+  paired_with: []
+  applicability: conditional
+  applicability_rule: not_applicable when no LLM updating was performed - the study did not change
+    an LLM it had already developed or evaluated (no further fine-tuning, continued training,
+    re-alignment, prompt or retrieval revision, or threshold recalibration made in response to
+    evaluation results and then re-evaluated). Ordinary prompt iteration during development, before
+    the reported evaluation, is prompt engineering (6c, 9a), not updating. The leaf APPLIES as
+    soon as the study reports a modified version of the LLM produced after its evaluation.
+  abstract_supportable: false
+  objective_prefilter: false
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - '24'
+  intent: Where the study updated the LLM after evaluating it, the paper identifies the updated
+    LLM in a form a reader could obtain or reconstruct and reports how well the updated version
+    performed.
+  required_elements:
+  - id: 18.e1
+    kind: core
+    text: The updated LLM is identified in enough detail to be obtained or reconstructed - what
+      was changed (fine-tuning data and procedure, revised prompt text, retrieval corpus, recalibrated
+      thresholds) and a version identifier or a resolvable pointer to the updated weights, prompts
+      or pipeline.
+  - id: 18.e2
+    kind: core
+    text: The performance of the updated LLM is reported, on the metrics used to evaluate the
+      original version.
+  signal_terms:
+  - updated model
+  - after fine-tuning
+  - further fine-tuned
+  - revised prompt
+  - recalibrated
+  - retrained
+  - version 2
+  - post-update performance
+  assessor_notes: 'Adapted from TRIPOD+AI 24. First apply the applicability_rule; if it does not
+    apply, the leaf is not_applicable. Because the leaf applies only when updating occurred, both
+    elements are core (TRIPOD+AI 24''s conditional on e2 is absorbed into the applicability_rule,
+    and its "updating was not needed" route to e1 is replaced by not_applicable). reported: the
+    updated LLM is identified in usable detail and its post-update performance is reported. partial:
+    post-update performance reported while the updated LLM itself is never specified - the usual
+    partial - or the reverse. not_reported: an update is described or implied but neither the
+    updated LLM nor its performance is given. Under the external_resource_policy, updated weights
+    or prompts held outside the manuscript are never fetched, but the pointer must be specific
+    and resolvable (a URL, DOI, or model-hub identifier with version); "available from the authors"
+    does not meet e1. Where the update was a developer release of an existing LLM (for example
+    re-running the study on a newer model version), naming the new version satisfies e1 under
+    the EXISTING-LLM RULE, since the developer''s documentation is the reportable reference.'
+- id: 19a
+  item_no: 19
+  label: Overall interpretation of results, including fairness, against objectives and prior studies
+  section: discussion
+  element: interpretation
+  role: null
+  designs:
+  - M
+  - D
+  - E
+  - H
+  tasks: all
+  paired_with: []
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: false
+  objective_prefilter: false
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - '25'
+  intent: The discussion says what the main results mean for the objectives the study set itself
+    - fairness included, in terms of how the LLM behaves or performs for particular sociodemographic
+    or linguistic groups - and places those results beside earlier LLM studies, existing models
+    or approaches, and human performance where relevant.
+  required_elements:
+  - id: 19a.e1
+    kind: core
+    text: The paper interprets its main results against the objectives it set out, and that interpretation
+      takes up fairness - for example what the results mean for particular sociodemographic groups,
+      languages or dialects, or whether the LLM's outputs or errors differ in ways that could
+      disadvantage some groups.
+  - id: 19a.e2
+    kind: core
+    text: The main results are also discussed against what earlier studies found - other LLMs
+      or prior versions evaluated on the same or a similar task, non-LLM approaches already in
+      use, or human (e.g., clinician) performance.
+  signal_terms:
+  - our findings suggest
+  - consistent with previous studies
+  - in contrast to prior work
+  - compared with other LLMs
+  - outperformed
+  - fairness
+  - across demographic groups
+  - bias in model outputs
+  assessor_notes: 'Mirrors TRIPOD+AI 0.2.1 leaf 25, including its handling of fairness. reported:
+    an interpretation anchored to the study''s objectives that also addresses fairness, plus a
+    comparison with previous studies, models or human performance. partial: one element without
+    the other - most often a substantive interpretation and comparison with earlier LLM work in
+    which fairness is never raised, which fails e1. not_reported: no interpretive discussion at
+    all; a discussion that only restates results with neither an objective-anchored interpretation
+    nor any comparison scores not_reported. Fairness is scored inside e1, not as its own element:
+    an interpretation that omits fairness fails e1 even when the objectives are otherwise well
+    addressed. A substantive statement that fairness could not be assessed and what that means
+    for the results (e.g., demographic data were unavailable, so differential performance remains
+    unknown) satisfies the fairness part of e1; a passing mention of "bias" in the sense of statistical
+    bias or study-design bias does not. Fairness results in the results section without any interpretation
+    in the discussion do not satisfy e1. For e2, a comparison with any relevant prior benchmark,
+    model or human baseline counts; it need not be another LLM study.'
+- id: 19b
+  item_no: 19
+  label: Study limitations and their effects on bias, uncertainty, and generalizability
+  section: discussion
+  element: limitations
+  role: null
+  designs:
+  - M
+  - D
+  - E
+  - H
+  tasks: all
+  paired_with: []
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: false
+  objective_prefilter: false
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - '26'
+  intent: The discussion names the weaknesses of this study - for an LLM study, for instance,
+    a small or unrepresentative evaluation set, possible contamination of the evaluation data
+    in pre-training, sensitivity to prompt wording, non-deterministic outputs, a single model
+    version that may change or be retired, limited or single-rater human evaluation - and what
+    they do to bias, to statistical uncertainty, and to how far the findings travel.
+  required_elements:
+  - id: 19b.e1
+    kind: core
+    text: The manuscript names and discusses specific weaknesses of this study.
+  signal_terms:
+  - limitations
+  - our study has several limitations
+  - single institution
+  - data contamination
+  - prompt sensitivity
+  - model versions
+  - may not generalize
+  - small sample
+  assessor_notes: 'This leaf carries a single required element, so it is BINARY: partial is unreachable
+    and must not be returned. Mirrors TRIPOD+AI 0.2.1 leaf 26, whose item text this item repeats.
+    reported: a substantive discussion of this study''s own weaknesses - representativeness of
+    the data or evaluation set, sample size, contamination or leakage, prompt dependence, reproducibility
+    across model versions or runs, quality of reference labels or human evaluation, whichever
+    actually apply. not_reported: no limitations discussed, or a formulaic sentence naming no
+    concrete weakness of this particular study ("as with all studies, ours has limitations").
+    Generic statements about LLMs as a technology (they hallucinate, they are black boxes) count
+    only when tied to how they limit THIS study''s findings. Tracing each limitation to its consequence
+    for bias, uncertainty or generalizability is what the item text asks for and strengthens the
+    report, but, as in the validated sibling, it is not a separate element: do not withhold reported
+    on that ground alone.'
+- id: 19c
+  item_no: 19
+  label: Known data challenges for the task and domain - representation, missingness, harmonization,
+    bias
+  section: discussion
+  element: data_challenges
+  role: null
+  designs:
+  - E
+  - H
+  tasks: all
+  paired_with: []
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: false
+  objective_prefilter: false
+  elements_source: checklist_only
+  tripod_ai_analogue: []
+  intent: The paper sets out the known difficulties of using data for this task in this domain
+    - who or what is under- or over-represented, what is typically missing or incomplete, what
+    must be reconciled across sources, formats or institutions, and what systematic biases the
+    text or labels carry - so a reader can judge how the LLM would fare on the data it would meet
+    in use.
+  required_elements:
+  - id: 19c.e1
+    kind: core
+    text: The paper discusses representation in the data used for the task - which populations,
+      languages, institutions, document types or clinical specialties are included, under-represented
+      or absent - or states that no such challenge is known.
+  - id: 19c.e2
+    kind: core
+    text: The paper discusses missingness or incompleteness of the data for the task - for example
+      absent notes or fields, truncated documents, or information not recorded in text - or states
+      that no such challenge is known.
+  - id: 19c.e3
+    kind: core
+    text: The paper discusses harmonization - reconciling data across sources, institutions, formats,
+      templates, terminologies or languages - or states that it was not a challenge for this task
+      (e.g., a single uniformly formatted source).
+  - id: 19c.e4
+    kind: core
+    text: The paper discusses biases carried by the data for the task - for example documentation
+      practices, stigmatizing or demographically skewed language, or bias in the reference labels
+      - or states that no such bias is known.
+  signal_terms:
+  - under-represented
+  - representativeness
+  - missing data
+  - incomplete documentation
+  - harmonization
+  - different EHR systems
+  - documentation bias
+  - data heterogeneity
+  assessor_notes: 'New in TRIPOD-LLM; no TRIPOD+AI analogue. The four elements are the four topics
+    the item names. reported: all four topics addressed. partial: one to three - the common pattern
+    is a limitation on representativeness (single centre, English only) with missingness, harmonization
+    and data bias never raised. not_reported: none. An element is met by a discussion of the challenge
+    as it bears on using data for this task and domain, OR by an explicit statement that the challenge
+    does not arise or is not known (a statement that it was not considered does not count); silence
+    fails the element. Credit may come from any part of the main text, and the same passage may
+    also satisfy 19b. A methods-only account of how missing or imbalanced data were handled in
+    the analysis (leaf 5e) does not by itself meet e2: the paper must identify missingness as
+    a challenge of the data for this task, not just report a processing step. A fairness result
+    (output differences by group) is scored under 19a; e4 asks about bias in the data themselves.'
+- id: 19d
+  item_no: 19
+  label: Intended use of the implementation - input, end-user, autonomy and human oversight
+  section: discussion
+  element: intended_use_implementation
+  role: null
+  designs:
+  - E
+  - H
+  tasks: all
+  paired_with:
+  - 3b
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: false
+  objective_prefilter: false
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - 3b
+  - 27b
+  intent: 'The paper defines how the LLM implementation being evaluated is meant to be used: what
+    job it does and where, what input it receives, who uses its output, and how much it acts on
+    its own versus under human review or control.'
+  required_elements:
+  - id: 19d.e1
+    kind: core
+    text: The intended use of the evaluated implementation is stated - the task or decision it
+      is meant to perform or support, and the setting or workflow in which it would operate.
+  - id: 19d.e2
+    kind: core
+    text: The intended input at the point of use is stated - what text or data the LLM would receive
+      in practice (e.g., discharge summaries, patient-portal messages, radiology reports, user-typed
+      questions).
+  - id: 19d.e3
+    kind: core
+    text: The intended end-user is stated - such as clinicians of a named type, patients, the
+      public, administrators or researchers.
+  - id: 19d.e4
+    kind: core
+    text: The intended level of autonomy or human oversight is stated - for example whether outputs
+      are drafts reviewed or edited by a human before use, advisory suggestions, or acted on without
+      human review.
+  signal_terms:
+  - intended use
+  - intended users
+  - human in the loop
+  - clinician review
+  - decision support
+  - draft for review
+  - autonomous
+  - human oversight
+  assessor_notes: 'New as a discussion item in TRIPOD-LLM; adapts the intended-use content of
+    TRIPOD+AI 3b (purpose, users) and the user-interaction content of 27b, and adds input and
+    autonomy. reported: all four stated. partial: one to three - most often a stated purpose and
+    user group with no statement of the input the LLM would receive in practice or of the degree
+    of human oversight. not_reported: none; an LLM presented purely as a benchmark score with
+    no intended use scores not_reported here. Credit may come from any part of the main text;
+    an introduction statement satisfying leaf 3b can also satisfy e1 and e3 here, but 3b content
+    does not by itself meet e4. e4 needs a statement about the INTENDED operating mode; a remark
+    that "LLMs should not replace clinicians" counts only if it is tied to how this implementation
+    is meant to be used. The evaluation set described in the methods meets e2 only where the paper
+    says that this is the kind of input the LLM would receive in use.'
+- id: 19e
+  item_no: 19
+  label: Assessing and handling poor-quality or unavailable input data at implementation
+  section: discussion
+  element: usability_input_data
+  role: null
+  designs:
+  - E
+  - H
+  tasks: all
+  paired_with: []
+  applicability: conditional
+  applicability_rule: not_applicable ONLY when the manuscript explicitly states that the evaluated
+    LLM is not intended for implementation in a care, administrative or other operational workflow
+    (e.g., a study framed and stated as a capability benchmark only, with no proposed deployment).
+    Silence about implementation, or a study that discusses or proposes use in practice, does
+    not make the leaf not_applicable; such a paper that never addresses input quality or availability
+    is not_reported.
+  abstract_supportable: false
+  objective_prefilter: false
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - 27a
+  intent: The paper says what should be done, once the LLM is in use, when the input it needs
+    is missing or incomplete, and how input of poor quality should be recognised and handled -
+    the practical question of whether the LLM is usable in current care.
+  required_elements:
+  - id: 19e.e1
+    kind: core
+    text: The paper discusses how unavailable or incomplete input should be detected and handled
+      when the LLM is used in practice - for example missing notes or fields, documents longer
+      than the context window, or questions lacking needed context.
+  - id: 19e.e2
+    kind: core
+    text: The paper discusses how poor-quality input should be assessed and handled in use - for
+      example transcription or OCR errors, heavy abbreviation or jargon, copy-forward text, unfamiliar
+      languages or formats, or input outside the range the LLM was evaluated on.
+  signal_terms:
+  - in practice
+  - at deployment
+  - input quality
+  - incomplete notes
+  - context window
+  - out-of-distribution
+  - when information is missing
+  - abstain
+  assessor_notes: 'The item''s opening "If applicable" governs the whole leaf, so it is treated
+    as leaf applicability (see applicability_rule), as with item 18; the TRIPOD+AI analogue 27a
+    has no such qualifier and is always applicable there. Elements follow 27a. reported: a stated
+    approach for unavailable or incomplete input at the point of use and a stated approach for
+    poor-quality input. partial: one of the two, or the problem acknowledged as a limitation with
+    no approach offered for either (score the acknowledged element present only if a way of assessing
+    or handling it is given). not_reported: neither addressed. Distinguish from leaf 5e: how missing
+    or imbalanced data were handled in the study dataset is not how they should be handled at
+    implementation, and an exclusion criterion in the methods does not satisfy e1. An evaluated
+    mechanism that works at the point of use (e.g., the LLM is instructed to abstain or flag when
+    information is insufficient, and the paper says this is how such input would be handled in
+    use) satisfies the matching element.'
+- id: 19f
+  item_no: 19
+  label: User interaction with input data or the LLM and the expertise required
+  section: discussion
+  element: usability_users
+  role: null
+  designs:
+  - E
+  - H
+  tasks: all
+  paired_with: []
+  applicability: conditional
+  applicability_rule: 'not_applicable ONLY when the manuscript explicitly states that the evaluated
+    LLM is not intended for implementation in a care, administrative or other operational workflow
+    (e.g., a study framed and stated as a capability benchmark only, with no proposed deployment).
+    Silence about implementation, or a study that discusses or proposes use in practice, does
+    not make the leaf not_applicable. An LLM intended to run with no user interaction does NOT
+    make the leaf not_applicable: stating that no interaction is required is itself what e1 asks
+    for.'
+  abstract_supportable: false
+  objective_prefilter: false
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - 27b
+  intent: The paper says what users have to do with the input data or the LLM for it to work as
+    intended - supplying or curating input, writing or choosing prompts, reviewing or correcting
+    outputs - and what knowledge or training those users need.
+  required_elements:
+  - id: 19f.e1
+    kind: core
+    text: The paper states whether users are required to interact in handling the input data or
+      in using the LLM, and if so what that interaction is (e.g., selecting or pasting text, composing
+      prompts, verifying or editing outputs).
+  - id: 19f.e2
+    kind: core
+    text: The level of expertise or training a user needs to work with the LLM competently is
+      stated (e.g., a licensed clinician to verify outputs, no specialist knowledge for patient-facing
+      use, training in prompt use).
+  signal_terms:
+  - user
+  - clinician would review
+  - prompting
+  - training required
+  - expertise
+  - integrated into the workflow
+  - no user input required
+  - health literacy
+  assessor_notes: 'The item''s opening "If applicable" governs the whole leaf, so it is treated
+    as leaf applicability (see applicability_rule); the TRIPOD+AI analogue 27b has no such qualifier.
+    Elements follow 27b. reported: the required interaction (or its absence) described and the
+    expertise or training stated. partial: one of the two - typically a workflow-integration vision
+    with no account of what the user does, or a note that clinical expertise is needed with no
+    description of the interaction. not_reported: neither addressed. Overlap with 19d is expected:
+    a statement of human oversight under 19d e4 meets e1 here only if it says what the user actually
+    does (e.g., "a physician reviews and edits each draft before sending"). The characteristics
+    of the study''s own human raters or annotators are not the expertise required of end-users
+    and do not satisfy e2.'
+- id: 19g
+  item_no: 19
+  label: Next steps for future research, with a view to applicability and generalizability
+  section: discussion
+  element: future_research
+  role: null
+  designs:
+  - M
+  - D
+  - E
+  - H
+  tasks: all
+  paired_with: []
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: false
+  objective_prefilter: false
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - 27c
+  intent: The paper says what should happen next for this LLM or approach - evaluation in other
+    populations, institutions, languages or document types; a prospective or real-world study;
+    a judgement of readiness for use - rather than gesturing at further research in general.
+  required_elements:
+  - id: 19g.e1
+    kind: core
+    text: The paper discusses next steps for research on this LLM or approach that bear on its
+      applicability or generalizability - for example evaluation in other populations, settings,
+      institutions, languages or document types; a prospective, silent deployment, impact or randomized
+      study; or a stated judgement of whether it is ready for such testing or for use in practice.
+  signal_terms:
+  - future research
+  - future work should
+  - prospective evaluation
+  - external validation
+  - other institutions
+  - real-world deployment
+  - before clinical implementation
+  - further studies
+  assessor_notes: 'This leaf carries a single required element, so it is BINARY: partial is unreachable
+    and must not be returned. Carries over the TRIPOD+AI 0.2.1 rule for 27c, adapted to LLMs.
+    reported: a next step tied to this LLM or approach that names at least one of (a) a population,
+    subgroup, setting, institution, language or document type in which it still needs evaluation;
+    (b) a study design for that evaluation (external or multi-site evaluation, prospective or
+    silent/shadow deployment, a human-in-the-loop workflow study, an impact study or randomized
+    trial); or (c) a stated judgement of readiness for such testing or for use in practice (e.g.,
+    not yet suitable for unsupervised clinical use). not_reported: no future directions; boilerplate
+    ("further research is warranted", "validation is needed") with nothing from (a) to (c); and
+    next steps that are only method exploration - other or larger LLMs, newer model versions,
+    better prompting, fine-tuning, retrieval augmentation, more training data - or new tasks for
+    the same LLM, since none of these speaks to the applicability or generalizability of what
+    was studied. A method-exploration step qualifies only if it is also tied to (a), (b) or (c).'
