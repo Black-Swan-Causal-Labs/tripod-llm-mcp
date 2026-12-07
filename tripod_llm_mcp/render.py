@@ -1,4 +1,4 @@
-"""Render layer: project a finalized assessment onto the TRIPOD+AI checklist
+"""Render layer: project a finalized assessment onto the TRIPOD-LLM checklist
 form.
 
 The official TRIPOD+AI checklist (Collins et al., BMJ 2024) is an author-facing
@@ -158,7 +158,7 @@ def completeness_line(completeness: dict[str, int]) -> str:
         f"{completeness['not_applicable']} N/A",
     ]
     if completeness.get("not_in_scope"):
-        segs.append(f"{completeness['not_in_scope']} out of scope (D/E)")
+        segs.append(f"{completeness['not_in_scope']} out of scope")
     if completeness.get("not_assessed"):
         segs.append(f"{completeness['not_assessed']} Not assessed")
     pct = completeness.get("pct_reported")

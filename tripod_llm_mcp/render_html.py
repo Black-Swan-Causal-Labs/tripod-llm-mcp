@@ -1,4 +1,4 @@
-"""HTML writer for the completed TRIPOD+AI checklist.
+"""HTML writer for the completed TRIPOD-LLM checklist.
 
 A self-contained, single-file HTML page (all CSS inline, no external assets) so
 it renders identically in any browser on any host — Claude, an OpenAI client, or
@@ -176,7 +176,7 @@ def render_html(report: dict[str, Any]) -> str:
                    f'<b>{c.get(key, 0)}</b> {lbl}</div>')
     if c.get("not_in_scope"):
         legend += (f'<div><span class="dot" style="background:var(--na)"></span>'
-                   f'<b>{c["not_in_scope"]}</b> out of scope (D/E)</div>')
+                   f'<b>{c["not_in_scope"]}</b> out of scope</div>')
     if c.get("not_assessed"):
         legend += (f'<div><span class="dot" style="background:var(--na)"></span>'
                    f'<b>{c["not_assessed"]}</b> Not assessed</div>')

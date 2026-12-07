@@ -84,7 +84,7 @@ ELEMENT_KINDS = ("core", "conditional")
 # such a leaf actually lives in a manuscript is a different question, answered
 # by the ingester's canonical manuscript sections. This map translates one to
 # the other, as a hint for the scorer; it is derived from `section`, so it is
-# computed here rather than duplicated onto all 64 leaves.
+# computed here rather than duplicated onto every leaf.
 EVIDENCE_SECTIONS = {
     "title":        ("front matter (before the abstract)",),
     "abstract":     ("abstract",),

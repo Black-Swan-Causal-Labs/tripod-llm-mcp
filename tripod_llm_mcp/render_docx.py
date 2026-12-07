@@ -1,4 +1,4 @@
-"""Word (.docx) writer for the completed TRIPOD+AI checklist.
+"""Word (.docx) writer for the completed TRIPOD-LLM checklist.
 
 Takes the dict `render.render_checklist` produces and writes a submission-ready
 Word document: a title block, a completeness tally, and one table per manuscript
