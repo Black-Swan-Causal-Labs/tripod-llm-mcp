@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: >-
+  Please cite this software if you use it in your research. When describing
+  the TRIPOD-LLM reporting guideline, also cite Gallifant et al. (2025),
+  https://doi.org/10.1038/s41591-024-03425-5.
+type: software
+title: "TRIPOD-LLM Checklist MCP Server (preview)"
+authors:
+  - family-names: "Diaz-Decaro"
+    given-names: "John"
+    affiliation: "Black Swan Causal Labs"
+    orcid: "https://orcid.org/0000-0001-6487-2113"
+version: "0.1.0"
+license: Apache-2.0
+repository-code: "https://github.com/Black-Swan-Causal-Labs/tripod-llm-mcp"
+abstract: >-
+  The TRIPOD-LLM Checklist MCP Server helps researchers assess reporting
+  completeness in studies that develop, fine-tune, prompt or evaluate large
+  language models in health. It uses the Model Context Protocol (MCP) to link
+  item-level assessments to evidence in the study report. The assessments
+  address reporting completeness only. This preview provides a first pass for
+  human
+  review.
+keywords:
+  - "TRIPOD-LLM"
+  - large language models
+  - reporting completeness
+  - reporting guidelines
+  - Model Context Protocol
