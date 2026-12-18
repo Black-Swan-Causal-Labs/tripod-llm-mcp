@@ -2,6 +2,8 @@
 
 <!-- mcp-name: com.blackswancausallabs/tripod-llm-mcp -->
 
+[![DOI: 10.5281/zenodo.25368487](https://zenodo.org/badge/DOI/10.5281/zenodo.25368487.svg)](https://doi.org/10.5281/zenodo.25368487)
+
 An MCP server that operationalizes the **TRIPOD-LLM** reporting guideline
 (Gallifant et al., *Nature Medicine* 2025;31:60-69) as a provenanced instrument
 for measuring how completely a study that develops, fine-tunes, prompt-engineers
